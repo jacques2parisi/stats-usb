@@ -2,7 +2,8 @@ name: Mise à jour des stats
 
 on:
   schedule:
-    - cron: "57 7 * * 0"   # chaque dimanche, 8 h 57 à Paris en hiver (9 h 57 en été)
+    - cron: "57 7 * * 0"   # dimanche 8 h 57 (Paris, hiver) : équipes qui jouent le samedi (SM1)
+    - cron: "57 7 * * 1"   # lundi 8 h 57 (Paris, hiver) : équipes qui jouent le dimanche (SM2)
   workflow_dispatch:
 
 permissions:
@@ -26,6 +27,8 @@ jobs:
           python-version: "3.12"
 
       - name: Relever les données FFBB
+        env:
+          MAJ_JOUR: ${{ github.event.schedule == '57 7 * * 0' && 'dimanche' || github.event.schedule == '57 7 * * 1' && 'lundi' || '' }}
         run: |
           pip install --quiet ffbb-data-client
           python scripts/releve.py

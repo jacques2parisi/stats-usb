@@ -85,6 +85,10 @@ def nom_engagement(ligne):
     return nom(ligne.get("organisme_nom"))
 
 
+def rencontres_noms(rencontres):
+    return [{"h": nom(r.get("nomEquipe1")), "a": nom(r.get("nomEquipe2"))} for r in rencontres]
+
+
 def releve(client, cfg, maintenant):
     poule = client.get_poule(cfg["poule"])
     brut = plat(poule)
@@ -131,8 +135,24 @@ def releve(client, cfg, maintenant):
             s = calc[t]
             s[0] += 1; s[3] += x; s[4] += y
             s[1 if x > y else 2] += 1
-    forfaits = {nom_engagement(c): (entier(c.get("nombre_forfaits")) or 0) + (entier(c.get("nombre_defauts")) or 0)
-                for c in classement}
+
+    # Le classement écrit parfois « CLUB » là où les matchs écrivent « CLUB - 2 » : on aligne sur les matchs
+    noms_matchs = {m["h"] for m in rencontres_noms(rencontres)} | {m["a"] for m in rencontres_noms(rencontres)}
+    deja = set()
+    for r in standings:
+        if r["t"] in noms_matchs:
+            deja.add(r["t"])
+    forfaits = {}
+    for c, r in zip(classement, standings):
+        t = r["t"]
+        if t not in noms_matchs:
+            cands = [n for n in noms_matchs - deja if n.startswith(t + " - ")]
+            if len(cands) > 1:  # plusieurs équipes du même club : on prend celle dont les points marqués/encaissés collent
+                cands = [n for n in cands if tuple(calc.get(n, [0] * 5))[3:] == (r["m"], r["e"])] or cands
+            if len(cands) == 1:
+                r["t"] = cands[0]
+                deja.add(t := cands[0])
+        forfaits[t] = (entier(c.get("nombre_forfaits")) or 0) + (entier(c.get("nombre_defauts")) or 0)
     for r in standings:
         if tuple(calc.get(r["t"], [0] * 5)) != (r["j"], r["g"], r["p"], r["m"], r["e"]):
             f = forfaits.get(r["t"], 0)

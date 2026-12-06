@@ -33,6 +33,18 @@ jobs:
           pip install --quiet ffbb-data-client
           python scripts/releve.py
 
+      - name: Feuilles de stats (boîte Free)
+        continue-on-error: true
+        env:
+          FREE_USER: ${{ secrets.FREE_USER }}
+          FREE_PASS: ${{ secrets.FREE_PASS }}
+          STATS_EXPEDITEURS: ${{ secrets.STATS_EXPEDITEURS }}
+        run: |
+          sudo apt-get update -qq > /dev/null && sudo apt-get install -y -qq poppler-utils > /dev/null
+          pip install --quiet pdfplumber
+          python scripts/boite_free.py
+          python scripts/stats_matchs.py
+
       - name: Observations entraîneur (Claude)
         if: env.AVEC_CLAUDE == 'true'
         continue-on-error: true
@@ -46,6 +58,11 @@ jobs:
             claude -p "$(cat travail/$slug-consigne.md)" --allowedTools "Read,Write" --max-turns 8 > "travail/$slug-claude.log" 2>&1 || echo "Claude a échoué pour $slug"
             tail -n 5 "travail/$slug-claude.log"
             python -c "import json;d=json.load(open('travail/$slug-obs.json'));print('$slug :',len(d['items']),'observations')" || echo "$slug : pas d'observations valides"
+            if [ -f "travail/stats-$slug-prive.json" ]; then
+              sed "s/SLUG/$slug/g" scripts/consigne-stats.md > "travail/stats-$slug-consigne.md"
+              claude -p "$(cat travail/stats-$slug-consigne.md)" --allowedTools "Read,Write" --max-turns 10 > "travail/stats-$slug-claude.log" 2>&1 || echo "Claude (stats) a échoué pour $slug"
+              python -c "import json;d=json.load(open('travail/stats-$slug-analyses.json'));print('$slug : analyses de',len(d['joueurs']),'joueurs')" || echo "$slug : pas d'analyses joueurs valides"
+            fi
           done
 
       - name: Chiffrer les observations

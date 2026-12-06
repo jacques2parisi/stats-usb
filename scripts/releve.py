@@ -108,7 +108,7 @@ def releve(client, cfg, maintenant):
         if joue and sh is not None and sa is not None and (sh or sa):
             if {sh, sa} == {20, 0}:
                 anomalies.append(f"J{j} : {h} – {a} terminé {sh}-{sa} (forfait possible), compté tel quel")
-            matchs.append({"j": j, "d": date_fr(dt, heure=False), "h": h, "a": a, "sh": sh, "sa": sa, "_dt": dt})
+            matchs.append({"j": j, "d": date_fr(dt, heure=False), "di": dt.date().isoformat() if dt else None, "h": h, "a": a, "sh": sh, "sa": sa, "_dt": dt})
         elif joue:
             anomalies.append(f"J{j} : {h} – {a} marqué joué mais sans score, non compté")
         else:

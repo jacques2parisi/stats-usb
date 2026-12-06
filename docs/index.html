@@ -71,6 +71,19 @@ details{border-bottom:1px solid var(--line);padding:10px 0}summary{cursor:pointe
 .ok{color:light-dark(#1f6b3a,#7fd39b)}.warn{color:var(--ball);font-weight:600}
 .muted{color:var(--mute)}a{color:inherit}
 pre,.scroll{overflow-x:auto}
+.court{width:100%;max-width:360px;height:auto;display:block}
+.court .l{fill:none;stroke:var(--line);stroke-width:2}
+.court .t{stroke:var(--card);stroke-width:1.2}
+.shots{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:760px){.shots{grid-template-columns:minmax(0,1fr)}}
+.zl{display:grid;gap:6px;margin:10px 0 0;padding:0;list-style:none;font-size:15px}.zl i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:-1px}
+select{font:600 16px Barlow,sans-serif;min-height:44px;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+td.good{color:var(--ball);font-weight:700}
+.coach table th{color:inherit;opacity:.7}.coach th,.coach td{border-color:color-mix(in srgb,var(--bg) 20%,transparent)}
+.coach .court .l{stroke:color-mix(in srgb,var(--bg) 35%,transparent)}.coach .court .t{stroke:var(--ink)}
+.coach select{background:var(--ink);color:var(--bg);border-color:color-mix(in srgb,var(--bg) 40%,transparent)}
+.fiche{margin-top:18px}
+tr.clk{cursor:pointer}tr.clk:hover td{text-decoration:underline}
 @media(max-width:600px){table{font-size:13px}.bar{grid-template-columns:minmax(0,6.5em) minmax(0,1fr) 2.8em;font-size:13px}}
 @media(prefers-reduced-motion:no-preference){.bar i{transition:width .5s ease,left .5s ease}}
 </style>
@@ -101,11 +114,26 @@ pre,.scroll{overflow-x:auto}
   <h2>Les trois premiers</h2><div class="tops" id="tops"></div>
 </div></section>
 
+<section class="band" id="st" hidden style="padding-top:0"><div class="wrap">
+  <h2>Feuilles de stats</h2>
+  <p class="muted" id="st-sub"></p>
+  <h3>Ce qui change entre victoires et défaites</h3>
+  <div class="scroll"><table id="st-cmp"></table></div>
+  <p class="legend">Pts/100 poss. : points marqués pour 100 possessions. Adresse effective : un panier à 3 points compte pour 1,5. Rebonds off. pris : part des rebonds offensifs récupérés sur nos tirs ratés. Pourcentages calculés sur l'ensemble des tirs des matchs concernés.</p>
+  <h3 style="margin-top:28px">Match par match</h3>
+  <div class="scroll"><table id="st-matchs"></table></div>
+  <h3 style="margin-top:28px">D'où on marque</h3>
+  <div class="shots"><div><select id="st-sel" aria-label="Match"></select><div id="st-court"></div></div><div id="st-zones"></div></div>
+  <p class="legend">Tirs réussis seulement (positions de la feuille e-Marque). Lancers francs non comptés.</p>
+  <div id="st-anom"></div>
+</div></section>
+
 <section class="band coach"><div class="wrap">
   <h2>Espace entraîneur</h2>
   <div class="card">
     <form class="lock" id="lockf"><label for="code">Code d'accès</label><input id="code" inputmode="numeric" autocomplete="off" type="password"><button class="btn">Déverrouiller</button><span id="lockmsg"></span></form>
     <div class="obs" id="obs"></div>
+    <div id="joueurs"></div>
   </div>
 </div></section>
 
@@ -229,17 +257,78 @@ for(const b of document.querySelectorAll(".tab"))b.addEventListener("click",()=>
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 document.getElementById("lockf").addEventListener("submit",async e=>{
   e.preventDefault();const msg=document.getElementById("lockmsg"),out=document.getElementById("obs");
-  const c=D&&D.coach;if(!c){msg.textContent="Pas encore d'observations.";return}
+  const c=D&&D.coach,code=document.getElementById("code").value.trim();
+  if(!c&&!(ST&&ST.prive)){msg.textContent="Pas encore d'observations.";return}
   try{
-    const km=await crypto.subtle.importKey("raw",new TextEncoder().encode(document.getElementById("code").value.trim()),"PBKDF2",false,["deriveKey"]);
-    const key=await crypto.subtle.deriveKey({name:"PBKDF2",salt:b64(c.salt),iterations:c.iter,hash:"SHA-256"},km,{name:"AES-GCM",length:256},false,["decrypt"]);
-    const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:b64(c.iv)},key,b64(c.ct));
-    const o=JSON.parse(new TextDecoder().decode(pt));
+    if(ST&&ST.prive){PRIV=await dechiffrer(ST.prive,code);joueurs()}
+    if(!c){msg.textContent="";return}
+    const o=await dechiffrer(c,code);
     const vieux=c.j&&c.j<D.lastPlayed?` (rédigées après la J${esc(c.j)}, pas encore mises à jour)`:"";
     out.innerHTML=`<p class="muted" style="color:inherit;opacity:.75">Observations après la journée ${esc(c.j||D.lastPlayed)}${vieux}</p>`+(o.items||[]).map(i=>`<div><h3>${esc(i.t)}</h3><p>${esc(i.x)}</p></div>`).join("");
     msg.textContent="";
-  }catch(err){msg.textContent="Code incorrect.";out.innerHTML=""}
+  }catch(err){msg.textContent="Code incorrect.";out.innerHTML="";PRIV=null;joueurs()}
 });
+
+
+// --- Feuilles de stats (collectif public, joueurs chiffrés)
+let ST=null,PRIV=null;
+const ZC={"raquette":"var(--ball)","mi-distance":"#c98a2b","3 pts":"#3b6fb6","3 pts coin":"#7a4fb0"};
+const fx=v=>v==null?"—":f1(v);
+const pc=v=>v==null?"—":f1(v)+" %";
+function court(tirs){
+  const W=300,H=280,dots=tirs.map(t=>`<circle class="t" cx="${(t.x*W).toFixed(1)}" cy="${(t.y*H).toFixed(1)}" r="5" fill="${ZC[t.zone]||"var(--ink)"}"/>`).join("");
+  return `<svg class="court" viewBox="-4 -4 ${W+8} ${H+8}" role="img" aria-label="${tirs.length} tirs réussis"><rect class="l" x="0" y="0" width="${W}" height="${H}"/><rect class="l" x="98" y="0" width="104" height="123"/><circle class="l" cx="150" cy="123" r="36"/><circle class="l" cx="150" cy="31" r="7"/><path class="l" d="M20 0V67A135 135 0 0 0 280 67V0"/><path class="l" d="M110 ${H}A40 40 0 0 1 190 ${H}"/>${dots}</svg>`;
+}
+function zones(tirs){
+  const n={};for(const t of tirs)n[t.zone]=(n[t.zone]||0)+1;
+  const tot=tirs.length||1;
+  return `<ul class="zl">${Object.keys(ZC).map(z=>`<li><i style="background:${ZC[z]}"></i>${z} : <b>${n[z]||0}</b> (${f1((n[z]||0)/tot*100)} %)</li>`).join("")}</ul>`;
+}
+function stats(){
+  const box=document.getElementById("st");
+  if(!ST||!ST.matchs||!ST.matchs.length){box.hidden=true;return}
+  box.hidden=false;const B=ST.bilan,M=ST.matchs;
+  const dt=ST.updatedAt?new Date(ST.updatedAt).toLocaleDateString("fr-FR",{day:"numeric",month:"long"}):"";
+  document.getElementById("st-sub").textContent=`${M.length} match${M.length>1?"s":""} avec feuille de stats (${B.tous.v} V, ${B.tous.d} D) · mis à jour le ${dt}`;
+  const L=[["Points marqués","nous","pts",fx,1],["Points encaissés","eux","pts",fx,-1],["Pts/100 poss. (attaque)","nous","ortg",fx,1],["Pts/100 poss. (défense)","eux","ortg",fx,-1],
+    ["Adresse effective","nous","efg",pc,1],["Adresse adverse","eux","efg",pc,-1],["% à 2 pts","nous","pct2",pc,1],["% à 3 pts","nous","pct3",pc,1],["Tirs à 3 pts tentés","nous","t3",fx,0],
+    ["% aux lancers","nous","pctlf",pc,1],["Lancers tentés","nous","lft",fx,1],["Lancers adverses","eux","lft",fx,-1],
+    ["Rebonds off. pris","nous","orb",pc,1],["Rebonds off. concédés","eux","rebo",fx,-1],["Rebonds déf.","nous","rebd",fx,1],
+    ["Pertes de balle","nous","bp",fx,-1],["Pertes /100 poss.","nous","bp100",fx,-1],["Pertes adverses","eux","bp",fx,1],["Passes décisives","nous","pd",fx,1],["Interceptions","nous","in",fx,1],["Fautes","nous","fp",fx,-1]];
+  const cols=[["Saison",B.tous],["Victoires",B.V],["Défaites",B.D],["Domicile",B.domicile],["Extérieur",B.exterieur]];
+  document.getElementById("st-cmp").innerHTML=`<thead><tr><th></th><th></th>${cols.map(c=>`<th>${c[0]}${c[1]?` (${c[1].n})`:""}</th>`).join("")}</tr></thead><tbody>`+
+    L.map(([lab,cote,k,fmt,sens])=>{const v=B.V&&B.V[cote][k],d=B.D&&B.D[cote][k];
+      return `<tr><td>${lab}</td><td></td>${cols.map(([n,b])=>{const x=b?b[cote][k]:null;const good=sens&&v!=null&&d!=null&&v!==d&&((n==="Victoires")===(sens*(v-d)>0));return `<td class="${good&&(n==="Victoires"||n==="Défaites")?"good":""}">${b?fmt(x):"—"}</td>`}).join("")}</tr>`}).join("")+"</tbody>";
+  document.getElementById("st-matchs").innerHTML=`<thead><tr><th>J</th><th>Adversaire</th><th>Lieu</th><th>Score</th><th>Poss.</th><th>Pts/100</th><th>Adr. eff.</th><th>3 pts</th><th>LF</th><th>Reb. off. pris</th><th>Reb. off. concédés</th><th>Pertes</th><th>Banc</th></tr></thead><tbody>`+
+    M.map(m=>{const n=m.t.nous,i=m.i.nous;return `<tr><td>${m.j}</td><td>${esc(nm(m.adversaire))}</td><td style="text-align:left">${m.lieu==="domicile"?"Dom.":"Ext."}</td><td class="${m.res==="V"?"good":""}">${m.res} ${m.nous}-${m.eux}</td><td>${m.poss??"—"}</td><td>${fx(i.ortg)}</td><td>${pc(i.efg)}</td><td>${n.r3}/${n.t3}</td><td>${n.lfr}/${n.lft}</td><td>${pc(i.orb)}</td><td>${m.t.eux.rebo}</td><td>${n.bp}</td><td>${m.banc}</td></tr>`}).join("")+"</tbody>";
+  const sel=document.getElementById("st-sel"),avec=M.filter(m=>m.tirs.nous.length);
+  sel.innerHTML=`<option value="">Toute la saison (nous)</option><option value="eux">Toute la saison (adversaires)</option>`+avec.map(m=>`<option value="${m.id}">J${m.j} · ${esc(nm(m.adversaire))}</option>`).join("");
+  const draw=()=>{const v=sel.value;const t=v===""?avec.flatMap(m=>m.tirs.nous):v==="eux"?avec.flatMap(m=>m.tirs.eux):M.find(m=>m.id===v).tirs.nous;
+    document.getElementById("st-court").innerHTML=court(t);document.getElementById("st-zones").innerHTML=`<p><b>${t.length}</b> tirs réussis${v===""&&avec.length?` sur ${avec.length} match${avec.length>1?"s":""}`:""}</p>`+zones(t)};
+  sel.onchange=draw;draw();
+  document.getElementById("st-anom").innerHTML=(ST.anomalies||[]).length?`<h3 style="margin-top:24px">À vérifier</h3><ul>${ST.anomalies.map(a=>`<li class="muted">${esc(a)}</li>`).join("")}</ul>`:"";
+}
+function joueurs(){
+  const out=document.getElementById("joueurs");if(!PRIV){out.innerHTML="";return}
+  const J=PRIV.joueurs||[],A=PRIV.analyses||{};
+  const agg=j=>{const m=j.matchs,s=k=>m.reduce((a,x)=>a+(x[k]||0),0),n=m.length,min=s("min")/60;
+    return{n,min:min/n,pts:s("pts")/n,reb:s("reb")/n,pd:s("pd")/n,bp:s("bp")/n,pct:s("tt")?s("tr")/s("tt")*100:null,p3:s("t3")?s("r3")/s("t3")*100:null,plf:s("lft")?s("lfr")/s("lft")*100:null,pm:s("pm")/n,eva:s("eva")/n,p20:min?s("pts")/min*20:null}};
+  let h=`<h2 style="margin-top:32px">Joueurs</h2>`;
+  if(A.equipe&&A.equipe.length)h+=`<div class="obs">${A.equipe.map(i=>`<div><h3>${esc(i.t)}</h3><p>${esc(i.x)}</p></div>`).join("")}</div>`;
+  h+=`<div class="scroll" style="margin-top:16px"><table><thead><tr><th>N°</th><th>Joueur</th><th>M</th><th>Min</th><th>Pts</th><th>Pts/20 min</th><th>Reb</th><th>Pd</th><th>Pertes</th><th>% tirs</th><th>% 3 pts</th><th>% LF</th><th>+/-</th><th>Éval</th></tr></thead><tbody>`+
+    J.map((j,k)=>{const a=agg(j);return `<tr class="clk" data-k="${k}" tabindex="0"><td>${j.num}</td><td>${esc(j.nom)}</td><td>${a.n}</td><td>${f1(a.min)}</td><td>${f1(a.pts)}</td><td>${fx(a.p20)}</td><td>${f1(a.reb)}</td><td>${f1(a.pd)}</td><td>${f1(a.bp)}</td><td>${pc(a.pct)}</td><td>${pc(a.p3)}</td><td>${pc(a.plf)}</td><td>${sg1(a.pm)}</td><td>${f1(a.eva)}</td></tr>`}).join("")+`</tbody></table></div><p class="legend" style="color:inherit;opacity:.7">Moyennes par match joué. Clique sur un joueur pour sa fiche.</p><div class="fiche" id="fiche"></div>`;
+  out.innerHTML=h;
+  const fiche=k=>{const j=J[k],mm=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
+    document.getElementById("fiche").innerHTML=`<h2>${esc(j.nom)} · n° ${j.num}</h2>${A.joueurs&&A.joueurs[j.nom]?`<p style="max-width:70ch">${esc(A.joueurs[j.nom])}</p>`:""}
+    <div class="shots"><div>${court(j.tirs)}${zones(j.tirs)}</div><div class="scroll"><table><thead><tr><th>J</th><th>Adversaire</th><th>Min</th><th>Pts</th><th>Tirs</th><th>3 pts</th><th>LF</th><th>Reb (off.)</th><th>Pd</th><th>Pertes</th><th>Int.</th><th>Fautes</th><th>+/-</th><th>Éval</th></tr></thead><tbody>${j.matchs.map(m=>`<tr><td>${m.j}</td><td>${m.res} · ${esc(nm(m.adversaire))}</td><td>${mm(m.min)}</td><td>${m.pts}</td><td>${m.tr}/${m.tt}</td><td>${m.r3}/${m.t3}</td><td>${m.lfr}/${m.lft}</td><td>${m.reb} (${m.rebo})</td><td>${m.pd}</td><td>${m.bp}</td><td>${m.in}</td><td>${m.fp}</td><td>${m.pm==null?"—":sg(m.pm)}</td><td>${m.eva}</td></tr>`).join("")}</tbody></table></div></div>`;
+    document.getElementById("fiche").scrollIntoView({behavior:"smooth",block:"start"})};
+  for(const tr of out.querySelectorAll("tr.clk")){tr.onclick=()=>fiche(+tr.dataset.k);tr.onkeydown=e=>{if(e.key==="Enter")fiche(+tr.dataset.k)}}
+}
+async function dechiffrer(c,code){
+  const km=await crypto.subtle.importKey("raw",new TextEncoder().encode(code),"PBKDF2",false,["deriveKey"]);
+  const key=await crypto.subtle.deriveKey({name:"PBKDF2",salt:b64(c.salt),iterations:c.iter,hash:"SHA-256"},km,{name:"AES-GCM",length:256},false,["decrypt"]);
+  return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b64(c.iv)},key,b64(c.ct))));
+}
 
 // --- Chargement des données publiées par l'automatisation
 (async()=>{
@@ -253,6 +342,7 @@ document.getElementById("lockf").addEventListener("submit",async e=>{
     const r=await fetch(`data/${encodeURIComponent(cur)}.json`,{cache:"no-store"});
     if(!r.ok)throw new Error(r.status);
     D=await r.json();render();
+    try{const rs=await fetch(`data/stats-${encodeURIComponent(cur)}.json`,{cache:"no-store"});if(rs.ok){ST=await rs.json();stats()}}catch(e){}
   }catch(e){sub.textContent="Données indisponibles pour le moment. Réessaie plus tard."}
 })();
 addEventListener("hashchange",()=>location.reload());

@@ -131,9 +131,13 @@ def releve(client, cfg, maintenant):
             s = calc[t]
             s[0] += 1; s[3] += x; s[4] += y
             s[1 if x > y else 2] += 1
+    forfaits = {nom_engagement(c): (entier(c.get("nombre_forfaits")) or 0) + (entier(c.get("nombre_defauts")) or 0)
+                for c in classement}
     for r in standings:
         if tuple(calc.get(r["t"], [0] * 5)) != (r["j"], r["g"], r["p"], r["m"], r["e"]):
-            anomalies.append(f"Écart avec le classement officiel pour {r['t']}")
+            f = forfaits.get(r["t"], 0)
+            motif = f" (le classement officiel compte {f} forfait{'s' if f > 1 else ''} ou défaut{'s' if f > 1 else ''})" if f else ""
+            anomalies.append(f"Écart avec le classement officiel pour {r['t']}{motif}")
 
     for m in matchs:
         m.pop("_dt", None)

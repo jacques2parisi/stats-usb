@@ -1,11 +1,20 @@
 [
   {
     "slug": "pnm-a",
-    "titre": "Prénationale M · Poule A",
+    "titre": "SM1 · Prénationale M · Poule A",
     "sous_titre": "Ligue Nouvelle-Aquitaine",
     "poule": 200000003054328,
     "equipe": "UNION SAINT BRUNO BORDEAUX",
     "equipe_court": "Union Saint Bruno",
     "source": "https://competitions.ffbb.com/ligues/naq/competitions/pnm?phase=200000002897158&poule=200000003054328"
+  },
+  {
+    "slug": "rm3-f",
+    "titre": "SM2 · Régionale M 3 · Poule F",
+    "sous_titre": "Ligue Nouvelle-Aquitaine",
+    "poule": 200000003054339,
+    "equipe": "UNION SAINT BRUNO BORDEAUX - 2",
+    "equipe_court": "Union Saint Bruno 2",
+    "source": "https://competitions.ffbb.com/ligues/naq/competitions/rm3?phase=200000002897160&poule=200000003054339"
   }
 ]

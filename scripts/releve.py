@@ -7,6 +7,7 @@ Pour chaque équipe :
   (jamais publié).
 """
 import json
+import os
 import re
 import sys
 from collections import defaultdict
@@ -231,8 +232,11 @@ def main():
     DATA.mkdir(parents=True, exist_ok=True)
     TRAVAIL.mkdir(exist_ok=True)
     equipes = json.loads((RACINE / "equipes.json").read_text(encoding="utf-8"))
+    jour = os.environ.get("MAJ_JOUR", "").strip()  # "dimanche", "lundi"… ; vide = toutes les équipes
+    a_traiter = [c for c in equipes if not jour or c.get("maj", "dimanche") == jour]
+    print(f"Mise à jour {('du ' + jour) if jour else 'manuelle'} : {', '.join(c['slug'] for c in a_traiter) or 'aucune équipe'}")
     erreurs = 0
-    for cfg in equipes:
+    for cfg in a_traiter:
         try:
             d = releve(client, cfg, maintenant)
         except Exception as e:  # une équipe en échec ne bloque pas les autres
@@ -253,7 +257,7 @@ def main():
             print("  -", a)
     (DATA / "equipes.json").write_text(json.dumps(
         [{"slug": c["slug"], "titre": c["titre"]} for c in equipes], ensure_ascii=False), encoding="utf-8")
-    sys.exit(1 if erreurs == len(equipes) else 0)
+    sys.exit(1 if a_traiter and erreurs == len(a_traiter) else 0)
 
 
 if __name__ == "__main__":

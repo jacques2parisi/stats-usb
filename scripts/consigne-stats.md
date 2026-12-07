@@ -10,8 +10,13 @@ Lis deux fichiers :
   (min en secondes, pts, tirs, rebonds, passes, pertes, +/-, etc.) et la liste de ses tirs réussis placés
   sur le terrain (champ "zone").
 
+Si docs/data/stats-SLUG.json contient "source": "emarque", seules les feuilles officielles e-Marque sont
+disponibles : points, paniers réussis (r3 = 3 pts, r2i = 2 pts intérieur, r2e = 2 pts extérieur), lancers réussis (lf),
+fautes, temps de jeu, points du banc, points par mi-temps. Il n'y a ni tirs tentés, ni rebonds, ni passes, ni pertes :
+ne parle pas de ces chiffres. Le fichier privé contient aussi les joueurs adverses de chaque match (champ "adversaires").
+
 Écris le fichier travail/stats-SLUG-analyses.json, au format JSON exact :
-{"equipe": [{"t": "titre court", "x": "texte"}], "joueurs": {"Prénom": "texte"}}
+{"equipe": [{"t": "titre court", "x": "texte"}], "joueurs": {"<valeur exacte du champ nom du joueur>": "texte"}}
 
 - "equipe" : 3 ou 4 constats sur le collectif, surtout ce qui change entre victoires et défaites
   (adresse, rebonds offensifs concédés, pertes de balle, lancers francs, banc...) et entre domicile et extérieur.

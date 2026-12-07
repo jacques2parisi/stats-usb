@@ -188,8 +188,13 @@ def main():
         nom = re.sub(r"^positiontir_", "", Path(p["nom_pt"]).stem, flags=re.I)
         trouve = None
         for slug, matchs in par_slug.items():
+            code = re.search(r"/competitions/([a-z0-9]+)", next(e["source"] for e in equipes if e["slug"] == slug))
+            if code and f"_{code.group(1).upper()}_" not in nom.upper():
+                continue  # autre championnat (coupe, autre équipe du club)
             for cle, x in matchs.items():
-                if norm(x["m"]["h"]) + norm(x["m"]["a"]) in norm(nom):
+                # noms parfois tronqués dans le fichier : on compare le début de chaque nom
+                n_, h_, a_ = norm(nom), norm(x["m"]["h"])[:20], norm(x["m"]["a"])[:20]
+                if h_ in n_ and a_ in n_ and n_.index(h_) < n_.rindex(a_):
                     trouve = x
         if not trouve:
             print(f"{p['nom_pt']} : pas de rapport Basket Stats App correspondant")

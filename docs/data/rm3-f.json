@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-06T21:23:08.407918Z",
+ "updatedAt": "2026-12-07T09:22:06.836055Z",
  "lastPlayed": 9,
  "source": "https://competitions.ffbb.com/ligues/naq/competitions/rm3?phase=200000002897160&poule=200000003054339",
  "equipe": "UNION SAINT BRUNO BORDEAUX - 2",
@@ -9,6 +9,7 @@
   {
    "j": 1,
    "d": "dimanche 20 septembre 2026",
+   "di": "2026-09-20",
    "h": "IE - CTC UBVP - VILLENEUVE BASKET CLUB - 2",
    "a": "ENTENTE PESSAC BASKET CLUB - 2",
    "sh": 54,
@@ -17,6 +18,7 @@
   {
    "j": 1,
    "d": "dimanche 20 septembre 2026",
+   "di": "2026-09-20",
    "h": "UNION SAINT BRUNO BORDEAUX - 2",
    "a": "ASSOCIATION LA PENNOISE",
    "sh": 89,
@@ -25,6 +27,7 @@
   {
    "j": 1,
    "d": "dimanche 20 septembre 2026",
+   "di": "2026-09-20",
    "h": "BOUDY BASKET CLUB",
    "a": "SA MERIGNACAIS - 2",
    "sh": 86,
@@ -33,6 +36,7 @@
   {
    "j": 1,
    "d": "dimanche 20 septembre 2026",
+   "di": "2026-09-20",
    "h": "IE - CTC BCLA–ALPA - BC LAYRAC ASTAFFORT - 2",
    "a": "UNION SAINT JEAN BORDEAUX",
    "sh": 71,
@@ -41,6 +45,7 @@
   {
    "j": 2,
    "d": "dimanche 27 septembre 2026",
+   "di": "2026-09-27",
    "h": "BORDEAUX BASTIDE BASKET",
    "a": "UNION SAINT JEAN BORDEAUX",
    "sh": 56,
@@ -49,6 +54,7 @@
   {
    "j": 2,
    "d": "dimanche 27 septembre 2026",
+   "di": "2026-09-27",
    "h": "IE - CTC UBVP - VILLENEUVE BASKET CLUB - 2",
    "a": "IE - CTC BCLA–ALPA - BC LAYRAC ASTAFFORT - 2",
    "sh": 68,
@@ -57,6 +63,7 @@
   {
    "j": 2,
    "d": "dimanche 27 septembre 2026",
+   "di": "2026-09-27",
    "h": "ENTENTE PESSAC BASKET CLUB - 2",
    "a": "BOUDY BASKET CLUB",
    "sh": 74,
@@ -65,6 +72,7 @@
   {
    "j": 2,
    "d": "dimanche 27 septembre 2026",
+   "di": "2026-09-27",
    "h": "SA MERIGNACAIS - 2",
    "a": "UNION SAINT BRUNO BORDEAUX - 2",
    "sh": 82,
@@ -73,6 +81,7 @@
   {
    "j": 2,
    "d": "dimanche 27 septembre 2026",
+   "di": "2026-09-27",
    "h": "ASSOCIATION LA PENNOISE",
    "a": "IE - CTC AVENIR COMMUN BASKET BALL PAYS AGENAIS - AVENIR GRANDFONDS SPORTIF",
    "sh": 53,
@@ -81,6 +90,7 @@
   {
    "j": 3,
    "d": "dimanche 4 octobre 2026",
+   "di": "2026-10-04",
    "h": "IE - CTC UBVP - VILLENEUVE BASKET CLUB - 2",
    "a": "UNION SAINT JEAN BORDEAUX",
    "sh": 57,
@@ -89,6 +99,7 @@
   {
    "j": 3,
    "d": "dimanche 4 octobre 2026",
+   "di": "2026-10-04",
    "h": "BORDEAUX BASTIDE BASKET",
    "a": "ASSOCIATION LA PENNOISE",
    "sh": 64,
@@ -97,6 +108,7 @@
   {
    "j": 3,
    "d": "dimanche 4 octobre 2026",
+   "di": "2026-10-04",
    "h": "IE - CTC AVENIR COMMUN BASKET BALL PAYS AGENAIS - AVENIR GRANDFONDS SPORTIF",
    "a": "SA MERIGNACAIS - 2",
    "sh": 58,
@@ -105,6 +117,7 @@
   {
    "j": 3,
    "d": "dimanche 4 octobre 2026",
+   "di": "2026-10-04",
    "h": "UNION SAINT BRUNO BORDEAUX - 2",
    "a": "ENTENTE PESSAC BASKET CLUB - 2",
    "sh": 90,
@@ -113,6 +126,7 @@
   {
    "j": 3,
    "d": "dimanche 4 octobre 2026",
+   "di": "2026-10-04",
    "h": "BOUDY BASKET CLUB",
    "a": "IE - CTC BCLA–ALPA - BC LAYRAC ASTAFFORT - 2",
    "sh": 102,
@@ -121,6 +135,7 @@
   {
    "j": 4,
    "d": "samedi 10 octobre 2026",
+   "di": "2026-10-10",
    "h": "UNION SAINT JEAN BORDEAUX",
    "a": "BOUDY BASKET CLUB",
    "sh": 78,
@@ -129,6 +144,7 @@
   {
    "j": 4,
    "d": "dimanche 11 octobre 2026",
+   "di": "2026-10-11",
    "h": "IE - CTC UBVP - VILLENEUVE BASKET CLUB - 2",
    "a": "BORDEAUX BASTIDE BASKET",
    "sh": 83,
@@ -137,6 +153,7 @@
   {
    "j": 4,
    "d": "dimanche 11 octobre 2026",
+   "di": "2026-10-11",
    "h": "IE - CTC BCLA–ALPA - BC LAYRAC ASTAFFORT - 2",
    "a": "UNION SAINT BRUNO BORDEAUX - 2",
    "sh": 66,
@@ -145,6 +162,7 @@
   {
    "j": 4,
    "d": "dimanche 11 octobre 2026",
+   "di": "2026-10-11",
    "h": "ENTENTE PESSAC BASKET CLUB - 2",
    "a": "IE - CTC AVENIR COMMUN BASKET BALL PAYS AGENAIS - AVENIR GRANDFONDS SPORTIF",
    "sh": 109,
@@ -153,6 +171,7 @@
   {
    "j": 4,
    "d": "dimanche 11 octobre 2026",
+   "di": "2026-10-11",
    "h": "SA MERIGNACAIS - 2",
    "a": "ASSOCIATION LA PENNOISE",
    "sh": 90,
@@ -161,6 +180,7 @@
   {
    "j": 5,
    "d": "dimanche 18 octobre 2026",
+   "di": "2026-10-18",
    "h": "BORDEAUX BASTIDE BASKET",
    "a": "SA MERIGNACAIS - 2",
    "sh": 71,
@@ -169,6 +189,7 @@
   {
    "j": 5,
    "d": "dimanche 18 octobre 2026",
+   "di": "2026-10-18",
    "h": "ASSOCIATION LA PENNOISE",
    "a": "ENTENTE PESSAC BASKET CLUB - 2",
    "sh": 49,
@@ -177,6 +198,7 @@
   {
    "j": 5,
    "d": "dimanche 18 octobre 2026",
+   "di": "2026-10-18",
    "h": "IE - CTC AVENIR COMMUN BASKET BALL PAYS AGENAIS - AVENIR GRANDFONDS SPORTIF",
    "a": "IE - CTC BCLA–ALPA - BC LAYRAC ASTAFFORT - 2",
    "sh": 67,
@@ -185,6 +207,7 @@
   {
    "j": 5,
    "d": "dimanche 18 octobre 2026",
+   "di": "2026-10-18",
    "h": "UNION SAINT BRUNO BORDEAUX - 2",
    "a": "UNION SAINT JEAN BORDEAUX",
    "sh": 108,
@@ -193,6 +216,7 @@
   {
    "j": 5,
    "d": "dimanche 18 octobre 2026",
+   "di": "2026-10-18",
    "h": "BOUDY BASKET CLUB",
    "a": "IE - CTC UBVP - VILLENEUVE BASKET CLUB - 2",
    "sh": 81,
@@ -201,6 +225,7 @@
   {
    "j": 6,
    "d": "samedi 7 novembre 2026",
+   "di": "2026-11-07",
    "h": "BOUDY BASKET CLUB",
    "a": "BORDEAUX BASTIDE BASKET",
    "sh": 74,
@@ -209,6 +234,7 @@
   {
    "j": 6,
    "d": "dimanche 8 novembre 2026",
+   "di": "2026-11-08",
    "h": "IE - CTC UBVP - VILLENEUVE BASKET CLUB - 2",
    "a": "UNION SAINT BRUNO BORDEAUX - 2",
    "sh": 65,
@@ -217,6 +243,7 @@
   {
    "j": 6,
    "d": "dimanche 8 novembre 2026",
+   "di": "2026-11-08",
    "h": "UNION SAINT JEAN BORDEAUX",
    "a": "IE - CTC AVENIR COMMUN BASKET BALL PAYS AGENAIS - AVENIR GRANDFONDS SPORTIF",
    "sh": 84,
@@ -225,6 +252,7 @@
   {
    "j": 6,
    "d": "dimanche 8 novembre 2026",
+   "di": "2026-11-08",
    "h": "IE - CTC BCLA–ALPA - BC LAYRAC ASTAFFORT - 2",
    "a": "ASSOCIATION LA PENNOISE",
    "sh": 116,
@@ -233,6 +261,7 @@
   {
    "j": 6,
    "d": "dimanche 8 novembre 2026",
+   "di": "2026-11-08",
    "h": "ENTENTE PESSAC BASKET CLUB - 2",
    "a": "SA MERIGNACAIS - 2",
    "sh": 62,
@@ -241,6 +270,7 @@
   {
    "j": 7,
    "d": "dimanche 15 novembre 2026",
+   "di": "2026-11-15",
    "h": "BORDEAUX BASTIDE BASKET",
    "a": "ENTENTE PESSAC BASKET CLUB - 2",
    "sh": 76,
@@ -249,6 +279,7 @@
   {
    "j": 7,
    "d": "dimanche 15 novembre 2026",
+   "di": "2026-11-15",
    "h": "IE - CTC AVENIR COMMUN BASKET BALL PAYS AGENAIS - AVENIR GRANDFONDS SPORTIF",
    "a": "IE - CTC UBVP - VILLENEUVE BASKET CLUB - 2",
    "sh": 62,
@@ -257,6 +288,7 @@
   {
    "j": 7,
    "d": "dimanche 15 novembre 2026",
+   "di": "2026-11-15",
    "h": "SA MERIGNACAIS - 2",
    "a": "IE - CTC BCLA–ALPA - BC LAYRAC ASTAFFORT - 2",
    "sh": 91,
@@ -265,6 +297,7 @@
   {
    "j": 7,
    "d": "dimanche 15 novembre 2026",
+   "di": "2026-11-15",
    "h": "ASSOCIATION LA PENNOISE",
    "a": "UNION SAINT JEAN BORDEAUX",
    "sh": 83,
@@ -273,6 +306,7 @@
   {
    "j": 7,
    "d": "dimanche 15 novembre 2026",
+   "di": "2026-11-15",
    "h": "UNION SAINT BRUNO BORDEAUX - 2",
    "a": "BOUDY BASKET CLUB",
    "sh": 58,
@@ -281,6 +315,7 @@
   {
    "j": 8,
    "d": "samedi 28 novembre 2026",
+   "di": "2026-11-28",
    "h": "BOUDY BASKET CLUB",
    "a": "IE - CTC AVENIR COMMUN BASKET BALL PAYS AGENAIS - AVENIR GRANDFONDS SPORTIF",
    "sh": 100,
@@ -289,6 +324,7 @@
   {
    "j": 8,
    "d": "dimanche 29 novembre 2026",
+   "di": "2026-11-29",
    "h": "IE - CTC UBVP - VILLENEUVE BASKET CLUB - 2",
    "a": "ASSOCIATION LA PENNOISE",
    "sh": 77,
@@ -297,6 +333,7 @@
   {
    "j": 8,
    "d": "dimanche 29 novembre 2026",
+   "di": "2026-11-29",
    "h": "UNION SAINT BRUNO BORDEAUX - 2",
    "a": "BORDEAUX BASTIDE BASKET",
    "sh": 53,
@@ -305,6 +342,7 @@
   {
    "j": 8,
    "d": "dimanche 29 novembre 2026",
+   "di": "2026-11-29",
    "h": "UNION SAINT JEAN BORDEAUX",
    "a": "SA MERIGNACAIS - 2",
    "sh": 67,
@@ -313,6 +351,7 @@
   {
    "j": 8,
    "d": "dimanche 29 novembre 2026",
+   "di": "2026-11-29",
    "h": "IE - CTC BCLA–ALPA - BC LAYRAC ASTAFFORT - 2",
    "a": "ENTENTE PESSAC BASKET CLUB - 2",
    "sh": 79,
@@ -321,6 +360,7 @@
   {
    "j": 9,
    "d": "dimanche 6 décembre 2026",
+   "di": "2026-12-06",
    "h": "BORDEAUX BASTIDE BASKET",
    "a": "IE - CTC BCLA–ALPA - BC LAYRAC ASTAFFORT - 2",
    "sh": 73,
@@ -329,6 +369,7 @@
   {
    "j": 9,
    "d": "dimanche 6 décembre 2026",
+   "di": "2026-12-06",
    "h": "ENTENTE PESSAC BASKET CLUB - 2",
    "a": "UNION SAINT JEAN BORDEAUX",
    "sh": 98,
@@ -337,6 +378,7 @@
   {
    "j": 9,
    "d": "dimanche 6 décembre 2026",
+   "di": "2026-12-06",
    "h": "IE - CTC AVENIR COMMUN BASKET BALL PAYS AGENAIS - AVENIR GRANDFONDS SPORTIF",
    "a": "UNION SAINT BRUNO BORDEAUX - 2",
    "sh": 71,
@@ -345,6 +387,7 @@
   {
    "j": 9,
    "d": "dimanche 6 décembre 2026",
+   "di": "2026-12-06",
    "h": "ASSOCIATION LA PENNOISE",
    "a": "BOUDY BASKET CLUB",
    "sh": 68,
@@ -353,6 +396,7 @@
   {
    "j": 9,
    "d": "dimanche 6 décembre 2026",
+   "di": "2026-12-06",
    "h": "SA MERIGNACAIS - 2",
    "a": "IE - CTC UBVP - VILLENEUVE BASKET CLUB - 2",
    "sh": 89,
@@ -489,11 +533,11 @@
   "Écart avec le classement officiel pour BORDEAUX BASTIDE BASKET"
  ],
  "coach": {
-  "salt": "GZ3LIw9WcJdZQOoSac6s2g==",
-  "iv": "4XBHuowOC6n1TmZw",
-  "ct": "GOVL4wJRtlxrcoYP06h+v+2pRi9rtMkGpZeFHSKMrFzil1ssTiWn/+g+2Vzk+04hHDLby63rC4OssNpnTUIbA3ZDTLLBYKepYIo+n7f+xbz8o/zfyVCEmE3OU1oo7Zh/7Nueyklp0lLBWyQ3ncXrjMpyQRVrECgwY/EGRz9mXxNyTIEBkYFI+XuSXOFZ0S0ZvVaSsJO2XwjzKYMyex/oE0MlAwcVtT5PcPelQh1L4tgCNl8ezPNDcPXXGHGbZpQVdgfUQmu5nN90871zLePHXl1byQtdfrRIPPwDVopDuTnw6d4FhenDxaZP5ckIEJmb6Sk+0IPuFaKQKMIVORX3/7wM9Z/hN9WS2xCrBNlcfz2hcpQmb7QKI55JPYe4fzTM+EJxjApNkLRoCmgKUnhNfWMYYzxSpY2+6PEDti1ZM7SfuC2BhE0ly7rhRRA9DLt8PQlVX9gqPpJh9CZvDDCzZ95/60q8e2oUxDiYvr9NVSQTE1ex/Cq+mzAwKw/Nq6I6a6ZUDullBmhySbLepkkd1x2JFCLcgL04TAibKZAlEZ9xmxRxXYkjsUgmmC3f+wu7xPKXaFZX6BmEXqYVzJ+TzOnTOALwgiMEeWU8xSYficAhhcoUBKgoZ7eclJDVFfLm0pJqVjLmAYxIOGf7Qo/pV1IhpR3qJ914CaO+9mxoXpdnYzL8rMvj4qnPiZTXQSk6IXz+QMnjDmB85BgL7Uzdw5HnQl3klHDJr2qrQcMmPz6QvJoOIKeSId/g1rUkDfN25oLGPWFhx89wjz5VGTiLfultibhuI2ESG31PCpHR0NPot9u3jH2tuSCrjpafwLBO/qDy5I8xNiuPQHFSeI8Y3GTqdzxsV1aerGvQ04aU82Nuqwmqr9b8Mc9291LHWhq29Lr98aVag8IXs3Cy1ir5MhHf499nof4c+nlCIxoA8kZC4o6XHSHt7t7DtPG5p/ytfm6NnXIQOaEY79RxIOjHqOJ4hzzDTq7HF6wBLKINMQHS8Q+UVszIFjBaxBgVvhghV67Sf6MdQFd+Q1omIKBx7dNq1sRJ/PQJwchxNYeynt4WRCWmL67LzNGBiqwpBkpW+IMmO6Q6sUJnSIcZD3BFAYMbPkLxOPOqtSrkJbmN8hbUMH3QRhVu/teU4Z3IyzM/okaYKPL6Vr0ziRkS5dcQJef5TzMn8KEXUvhbKkFXn/rJ8WNfwj2nKGCZYz7z+6+JkNC5WZ0cpiOzyo/8HqmI3S+7734CZVqZ+6rPRBZbE58gHMjdH/5BqxcoJ6e89a9/byVDCd+5IXG9sfg4tELQH1Wa5YAgg2n1qa0u4LaxicAyj2x+IGSZVj2s1blVNK60bMcfHz184EZCV6WgpJnRJkZzhC+8qWUybljbHRFXlC8MG9GTRfb3Uu08m2DLX7Fwyny77rEloBJlALCgyQ6G2Q27GgpSreu+gwhHHwz4gZNQm9WUYbUOxww5nXai6KaX+KKMyR6t3MoEB2899SmthXI9+yQYziBciLYTOyfAMEPEUTC8BokwK8k9GJvA26cAQ4Y6oo6XEIhZEyP3X+wNgiYhteymuWDQPpLmM2JJIkrLsgGO38xZVanL9H3PttFN0yKVWiarXqTvFgRPtBzPdQFql6tSoQ6PV7tib+77rofsV+METuQZKmlR0gK4H2TBFmO/JbIQaQI+pVcsLizAu9ErU5mznE5hl0jdRFIHumwe2GZ7/eMbFzLf3cXREiwcqRwtvhSzX/Qk+WPW1YbZ7YeMJodjgHSF+PK6hlcWr1i8xEeyHOsnX3gvAtySQIkFrHsF9GTTAmoeJtftmvksPH980gaifyPGH2tjuR8YD641kJACPFe+lIuoTfGLQ07OMcp1CmmVmRauCWlC2POfB32oyYYbo1qzveVejjl0Uhwv7LFmfjxan8wFGN/yn/0fKvRuJjFTDjlmbHgpXVcPAADziRAA7Gjb5Bj0o0mQ4Hy1q1OhKXKyAiqAnBSQYUUcH+LMeu0KyadqfOGNnOv79Jmt3cukdSfMOw5QVNcxYCt3AHIcIA5cK5X3N0OqXBlCHqvQHLKcbiZ3UssvzmspSxnvPeWU1oE98AVvYIcIyPkLQl9xRji2Cc6j9gIkFHRs7sZn6VpaHhjsU2vLQWkiIuNxnUFahYksUJ4ytPtztFhynhxFmeV+bDUnxo27xItM+vZGaxHy3SCySs8+aWZePvZPDO4cLYIdpGR/CjL2a//6BtK+V6UR5FdwgX1VERZAyJLfF4QXRPmxQ1C6MNFWmhKSzQ8832emqVGRXvmIueWrbZpZMi5GCaM06GDCOvhwMNfj5gA3FM7GUUnIuYghgb+OoXlNBNprPWh8gxNu4YV/wgtudIwkYYC0KdFfXeUhJJZgFTW0YLH6OZNU0sgy+ASF7KUbnBqBWAnuPJ/sAaJd/J4abnvSy5nv02fpHjTL6UO7+ATNY/KE/zFHo1U648TlZVRR3K3hNH1CASS5jRiSXs7Otl/ZxGnO/SRg1IeQXXinII/gel3pTPf7RLpAFNrh+Rvl1p9QDU769D0rlV65dmDg/aEJsxSxYDHM97uaQW58OSiKiwZROzdbREnss4zcTfCf6HU7zIc871bip/yIvCzljShEbjS+o+nOcEeqeoXmnjVcUUkYrtIWQgpnaR7D55GcfuglO8cL9jgc2VZeDsafmdB+oAIXYqB6FrFAnsqjtJx+YLOrgKIj4G1UpRmIGcOGNEMimbEfN2cEniNGEa4TFSAmlVW7pN/DU117syjUYVxUi4YTJX5T9WF0e4vNyMnJiqZrasV5sRJp/3CW9Xum0U1XYUXfulrb4K7Mojjw7zxnFqxFXcaFiioLe9CK3YbFx9u4N7npZyWdrpqhCJv52slJ1+3slleuswjlVUEq+Y4Dyw2ZJkWhKICzy+rC0u6fjJmuTiq9SF7VDmYT3HWS2LhV7cynI1bGm3/nefhu31UkkiVtE35AMPSOj+1FwvjRAAg0neg31xUu3lxUJN1jJwtqOKZb0M5RjCpxEtvksNRqnPZtmXyKw3GHR0zt6YiLat8UXA+/LHon3prwjIvFOmi1dBXtJrY3VWLj23GpHq23tBKtoFMbAACdLIvKKtG/r8ZCojeMT37s/PcUkiCMvtZFcJP5zSmRocKogkeXjgAZ460pcLYKIR+FlUHWZPvj68xuWe7PD7raOp3fBoewZmty7gIqfzFYSVP7ZzycqHyj6M5XXuo7yUDhNe7d9H9RgjBtms2QiajajplNUpCENhD4p5UiQIHurVj5eoRGLat8p3qdoz5Kqvk6BOBbGq0y7xVMzB6RDSGVJp+ToIKDWbmTpyvMciWfARXrduvcMHyHK8uMXFAp9TTi5lP0S3mr+qGSRQqP6pynqvCVYhLxi5vl6PIgZxZxwCvHNTG2qVn7HNka+IvBqAAgv/rw7HB7WYNRs2CfHzA86nEu6q9Z8KLTb60z6ihf9acb4beaH+XnjL7YuNAL4IByF9kSbJwDaUHgQIXiCe4kkRA9dQv1HmO+2thUSKjN/JWTuEv+5pb5YY1McX+1GxOwUzJE6yxb/9fv02fkl2QHvJZGNAlfr5+7KvAvDNzPuKZctOhxSI2LCLvMIo3XvlIzbCmtbbjZS3HAHg5MfJtXg09VoYAxFXHM2eAyfqXEJPtp5ZQu8+Kp2IZa6BLTEQoSfOHSs1QRvbVIL7Bo3k72C/+exkMl8K4wagM4YnhGoR++SG70k46Ir9P2t6zkjF+gpijjUKEPdwVrFPxy1Wc8nisQKezXFkYvPz0IgppeLI2K2Y7GuDRndqbdriJQjGytfx79pa6qbNmzwgA4",
+  "salt": "iY0E1rLvD7fGX0vqlcqmqg==",
+  "iv": "Bp8/JLnu0e6CcBMJ",
+  "ct": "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",
   "iter": 310000,
-  "j": 9,
-  "at": "2026-12-06T21:23:55.444Z"
+  "at": "2026-12-07T09:22:40.583Z",
+  "j": 9
  }
 }

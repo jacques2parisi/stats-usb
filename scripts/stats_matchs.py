@@ -16,6 +16,7 @@ Règles :
 import json
 import re
 import sys
+import unicodedata
 import zipfile
 from datetime import date, datetime, timezone
 from decimal import ROUND_HALF_UP, Decimal
@@ -34,7 +35,8 @@ def arrondi(x):
 
 
 def norm(s):
-    return re.sub(r"[^A-Z0-9]", "", (s or "").upper())
+    s = unicodedata.normalize("NFKD", s or "").encode("ascii", "ignore").decode()
+    return re.sub(r"[^A-Z0-9]", "", s.upper())
 
 
 def jours(a, b):
@@ -120,6 +122,77 @@ def agreger(liste):
     v = sum(1 for m in liste if m["res"] == "V")
     return {"n": n, "v": v, "d": n - v, "poss": arrondi(P("nous") / n),
             "nous": bloc("nous", "eux"), "eux": bloc("eux", "nous")}
+
+
+def bloc_drive(u, a):
+    """Moyennes d'une ligne du fichier collectif du coach, au format de agreger()."""
+    if not u or not u.get("MJ"):
+        return None
+    n = u["MJ"]
+
+    def div(x, y, k=100):
+        return arrondi(x / y * k) if x is not None and y else None
+
+    def cote(r, autre):
+        return {"pts": r.get("PTS"), "pct": div(r.get("TR"), r.get("TT")),
+                "efg": div((r.get("TR") or 0) + 0.5 * (r.get("R3") or 0), r.get("TT")),
+                "pct2": div(r.get("R2"), r.get("T2")), "pct3": div(r.get("R3"), r.get("T3")),
+                "pctlf": div(r.get("LFR"), r.get("LFT")), "t3": div(r.get("T3"), n, 1), "lft": div(r.get("LFT"), n, 1),
+                "rebo": r.get("REBO"), "rebd": r.get("REBD"),
+                "orb": div(r.get("REBO"), (r.get("REBO") or 0) + (autre.get("REBD") or 0)),
+                "bp": r.get("BP"), "pd": r.get("PD") or None, "in": r.get("IN"), "fp": r.get("FP")}
+    return {"n": n, "nous": cote(u, a or {}), "eux": cote(a or {}, u)}
+
+
+def controle_drive(pub, prive, drive):
+    """Compare nos calculs (Basket Stats App) aux moyennes du fichier du coach sur les mêmes matchs."""
+    coll, indiv = drive.get("collectif", {}), drive.get("indiv", {})
+    us, adv = coll.get("USB"), coll.get("Adv")
+    if not us or not us.get("MJ"):
+        return None, []
+    n = int(us["MJ"])
+    ms = sorted(pub, key=lambda m: m["j"])[:n]
+    if len(ms) < n:
+        return {"n": n, "ok": False, "texte": f"le fichier du coach couvre {n} matchs, nous n'en avons que {len(ms)}"}, []
+    ids = {m["id"] for m in ms}
+    ecarts = []
+
+    def cmp(qui, cle, nous, eux, tol=0.051):
+        if eux is None or nous is None:
+            return
+        if abs(nous - eux) > tol:
+            ecarts.append(f"{qui} {cle} : nous {nous}, fichier du coach {eux}")
+    for nom_d, cote, autre in (("USB", "nous", "eux"), ("Adv", "eux", "nous")):
+        r = coll.get(nom_d) or {}
+        S = lambda k: sum(m["t"][cote][k] or 0 for m in ms)  # noqa: E731
+        for k_d, k in (("TR", "tr"), ("TT", "tt"), ("R3", "r3"), ("T3", "t3"), ("R2", "r2"), ("T2", "t2"), ("LFR", "lfr"), ("LFT", "lft")):
+            cmp("Équipe" if cote == "nous" else "Adversaires", k_d, S(k), r.get(k_d), 0)
+        for k_d, k in (("PTS", "pts"), ("REBO", "rebo"), ("REBD", "rebd"), ("BP", "bp"), ("IN", "in"), ("FP", "fp")):
+            cmp("Équipe" if cote == "nous" else "Adversaires", k_d, arrondi(S(k) / n), r.get(k_d), 0.051 if k != "pts" else 0.51)
+    detail = []
+    nos = {norm(f["nom"]): f for f in prive.values()}
+    for nom_j, r in indiv.items():
+        f = nos.get(norm(nom_j))
+        if not f:
+            detail.append(f"{nom_j} : présent dans le fichier du coach, absent de nos feuilles")
+            continue
+        lm = [x for x in f["matchs"] if x["id"] in ids]
+        avant = len(ecarts)
+        if r.get("MJ") is not None and len(lm) != r["MJ"]:
+            ecarts.append(f"{nom_j} matchs joués : nous {len(lm)}, fichier du coach {r['MJ']}")
+        if lm:
+            k_n = len(lm)
+            cmp(nom_j, "MIN", arrondi(sum(x["min"] for x in lm) / 60 / k_n), r.get("MIN"), 0.151)
+            for k_d, k in (("PTS", "pts"), ("REB", "reb"), ("PD", "pd"), ("BP", "bp"), ("IN", "in"), ("FP", "fp")):
+                cmp(nom_j, k_d, arrondi(sum(x[k] or 0 for x in lm) / k_n), r.get(k_d), 0.051 + 0.01 * (k_d == "BP"))
+            for k_d, k in (("LFT", "lft"), ("TT", "tt"), ("T2", "t2"), ("T3", "t3")):
+                cmp(nom_j, k_d, sum(x[k] or 0 for x in lm), r.get(k_d), 0)
+        detail.extend(ecarts[avant:])
+        del ecarts[avant:]
+    ok = not ecarts and not detail
+    texte = (f"J{ms[0]['j']} à J{ms[-1]['j']} ({n} matchs) : tout correspond au fichier du coach" if ok else
+             f"J{ms[0]['j']} à J{ms[-1]['j']} ({n} matchs) : {len(ecarts) + len(detail)} écart(s) avec le fichier du coach")
+    return {"n": n, "ok": ok, "texte": texte, "equipe": ecarts}, detail
 
 
 def trouver_match(r, equipes, cal):
@@ -257,6 +330,28 @@ def main():
                          "D": agreger([m for m in pub if m["res"] == "D"]),
                          "domicile": agreger([m for m in pub if m["lieu"] == "domicile"]),
                          "exterieur": agreger([m for m in pub if m["lieu"] == "extérieur"])}}
+        # Fichiers de moyennes du coach (Drive) : contrôle, poste, saison précédente
+        drive_f = TRAVAIL / "drive.json"
+        if e.get("stats") != "emarque" and drive_f.exists() and pub:
+            drive = json.load(open(drive_f, encoding="utf-8"))
+            ctrl, detail = controle_drive(pub, prive, drive)
+            if ctrl:
+                res["controle_coach"] = ctrl
+                print(f"{slug} : {ctrl['texte']}")
+            prec = drive.get("collectif_precedente", {})
+            if prec.get("USB"):
+                res["bilan"]["precedente"] = bloc_drive(prec.get("USB"), prec.get("Adv"))
+            for f in prive.values():
+                for src, cle_p in (("indiv", "actuelle"), ("indiv_precedente", "precedente")):
+                    r = next((v for k, v in drive.get(src, {}).items() if norm(k) == norm(f["nom"])), None)
+                    if r:
+                        f.setdefault("poste", r.get("Poste"))
+                        if cle_p == "precedente":
+                            f["saison_precedente"] = {k: r.get(k) for k in ("MJ", "MIN", "PTS", "REB", "REBO", "PD", "BP", "IN", "FP",
+                                                                            "EVA", "PIR", "txT", "tx2", "tx3", "txLF")}
+            controle_prive = detail
+        else:
+            controle_prive = []
         ancien = Path(f"docs/data/stats-{slug}.json")
         if not pub and ancien.exists():
             print(f"{slug} : aucune feuille retrouvée cette fois, page de stats laissée telle quelle")
@@ -264,7 +359,7 @@ def main():
         Path("docs/data").mkdir(parents=True, exist_ok=True)
         json.dump(res, open(ancien, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         TRAVAIL.mkdir(exist_ok=True)
-        json.dump({"joueurs": sorted(prive.values(), key=lambda f: f["num"])},
+        json.dump({"joueurs": sorted(prive.values(), key=lambda f: f["num"]), "controle_coach": controle_prive},
                   open(TRAVAIL / f"stats-{slug}-prive.json", "w", encoding="utf-8"), ensure_ascii=False)
         print(f"{slug} : {len(pub)} match(s), {len(prive)} joueur(s), {len(anomalies[slug])} signalement(s)")
 

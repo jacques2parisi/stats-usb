@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-06T21:23:08.407918Z",
+ "updatedAt": "2026-12-07T16:47:32.293710Z",
  "lastPlayed": 9,
  "source": "https://competitions.ffbb.com/ligues/naq/competitions/pnm?phase=200000002897158&poule=200000003054328",
  "equipe": "UNION SAINT BRUNO BORDEAUX",
@@ -9,6 +9,7 @@
   {
    "j": 1,
    "d": "samedi 19 septembre 2026",
+   "di": "2026-09-19",
    "h": "CEP POITIERS",
    "a": "AGEN BASKET CLUB",
    "sh": 67,
@@ -17,6 +18,7 @@
   {
    "j": 1,
    "d": "samedi 19 septembre 2026",
+   "di": "2026-09-19",
    "h": "COGNAC BASKET AVENIR",
    "a": "LES LILAS SERIGNACAIS",
    "sh": 87,
@@ -25,6 +27,7 @@
   {
    "j": 1,
    "d": "samedi 19 septembre 2026",
+   "di": "2026-09-19",
    "h": "UNION SAINT BRUNO BORDEAUX",
    "a": "PAYS MELUSIN BASKET CLUB",
    "sh": 101,
@@ -33,6 +36,7 @@
   {
    "j": 1,
    "d": "samedi 19 septembre 2026",
+   "di": "2026-09-19",
    "h": "AYTRE BASKET BALL",
    "a": "IE - CTC AVENIR BASKET D'ALBRET - VAL D'ALBRET BASKET",
    "sh": 77,
@@ -41,6 +45,7 @@
   {
    "j": 1,
    "d": "samedi 19 septembre 2026",
+   "di": "2026-09-19",
    "h": "US CHARTRONS BORDEAUX",
    "a": "BORDEAUX ETUDIANTS CLUB",
    "sh": 71,
@@ -49,6 +54,7 @@
   {
    "j": 1,
    "d": "samedi 19 septembre 2026",
+   "di": "2026-09-19",
    "h": "AS TRESSES",
    "a": "ENTENTE PESSAC BASKET CLUB",
    "sh": 80,
@@ -57,6 +63,7 @@
   {
    "j": 2,
    "d": "samedi 26 septembre 2026",
+   "di": "2026-09-26",
    "h": "CEP POITIERS",
    "a": "LES LILAS SERIGNACAIS",
    "sh": 85,
@@ -65,6 +72,7 @@
   {
    "j": 2,
    "d": "samedi 26 septembre 2026",
+   "di": "2026-09-26",
    "h": "IE - CTC AVENIR BASKET D'ALBRET - VAL D'ALBRET BASKET",
    "a": "UNION SAINT BRUNO BORDEAUX",
    "sh": 73,
@@ -73,6 +81,7 @@
   {
    "j": 2,
    "d": "samedi 26 septembre 2026",
+   "di": "2026-09-26",
    "h": "AGEN BASKET CLUB",
    "a": "AS TRESSES",
    "sh": 72,
@@ -81,6 +90,7 @@
   {
    "j": 2,
    "d": "samedi 26 septembre 2026",
+   "di": "2026-09-26",
    "h": "ENTENTE PESSAC BASKET CLUB",
    "a": "US CHARTRONS BORDEAUX",
    "sh": 58,
@@ -89,6 +99,7 @@
   {
    "j": 2,
    "d": "samedi 26 septembre 2026",
+   "di": "2026-09-26",
    "h": "BORDEAUX ETUDIANTS CLUB",
    "a": "AYTRE BASKET BALL",
    "sh": 81,
@@ -97,6 +108,7 @@
   {
    "j": 2,
    "d": "samedi 26 septembre 2026",
+   "di": "2026-09-26",
    "h": "PAYS MELUSIN BASKET CLUB",
    "a": "COGNAC BASKET AVENIR",
    "sh": 51,
@@ -105,6 +117,7 @@
   {
    "j": 3,
    "d": "samedi 3 octobre 2026",
+   "di": "2026-10-03",
    "h": "PAYS MELUSIN BASKET CLUB",
    "a": "CEP POITIERS",
    "sh": 53,
@@ -113,6 +126,7 @@
   {
    "j": 3,
    "d": "samedi 3 octobre 2026",
+   "di": "2026-10-03",
    "h": "COGNAC BASKET AVENIR",
    "a": "IE - CTC AVENIR BASKET D'ALBRET - VAL D'ALBRET BASKET",
    "sh": 82,
@@ -121,6 +135,7 @@
   {
    "j": 3,
    "d": "samedi 3 octobre 2026",
+   "di": "2026-10-03",
    "h": "UNION SAINT BRUNO BORDEAUX",
    "a": "BORDEAUX ETUDIANTS CLUB",
    "sh": 67,
@@ -129,6 +144,7 @@
   {
    "j": 3,
    "d": "samedi 3 octobre 2026",
+   "di": "2026-10-03",
    "h": "US CHARTRONS BORDEAUX",
    "a": "AGEN BASKET CLUB",
    "sh": 64,
@@ -137,6 +153,7 @@
   {
    "j": 3,
    "d": "samedi 3 octobre 2026",
+   "di": "2026-10-03",
    "h": "AS TRESSES",
    "a": "LES LILAS SERIGNACAIS",
    "sh": 67,
@@ -145,6 +162,7 @@
   {
    "j": 3,
    "d": "samedi 3 octobre 2026",
+   "di": "2026-10-03",
    "h": "AYTRE BASKET BALL",
    "a": "ENTENTE PESSAC BASKET CLUB",
    "sh": 87,
@@ -153,6 +171,7 @@
   {
    "j": 4,
    "d": "samedi 10 octobre 2026",
+   "di": "2026-10-10",
    "h": "BORDEAUX ETUDIANTS CLUB",
    "a": "COGNAC BASKET AVENIR",
    "sh": 78,
@@ -161,6 +180,7 @@
   {
    "j": 4,
    "d": "samedi 10 octobre 2026",
+   "di": "2026-10-10",
    "h": "IE - CTC AVENIR BASKET D'ALBRET - VAL D'ALBRET BASKET",
    "a": "CEP POITIERS",
    "sh": 90,
@@ -169,6 +189,7 @@
   {
    "j": 4,
    "d": "samedi 10 octobre 2026",
+   "di": "2026-10-10",
    "h": "ENTENTE PESSAC BASKET CLUB",
    "a": "UNION SAINT BRUNO BORDEAUX",
    "sh": 58,
@@ -177,6 +198,7 @@
   {
    "j": 4,
    "d": "samedi 10 octobre 2026",
+   "di": "2026-10-10",
    "h": "AGEN BASKET CLUB",
    "a": "AYTRE BASKET BALL",
    "sh": 92,
@@ -185,6 +207,7 @@
   {
    "j": 4,
    "d": "samedi 10 octobre 2026",
+   "di": "2026-10-10",
    "h": "LES LILAS SERIGNACAIS",
    "a": "US CHARTRONS BORDEAUX",
    "sh": 68,
@@ -193,6 +216,7 @@
   {
    "j": 4,
    "d": "samedi 10 octobre 2026",
+   "di": "2026-10-10",
    "h": "PAYS MELUSIN BASKET CLUB",
    "a": "AS TRESSES",
    "sh": 58,
@@ -201,6 +225,7 @@
   {
    "j": 5,
    "d": "samedi 17 octobre 2026",
+   "di": "2026-10-17",
    "h": "CEP POITIERS",
    "a": "BORDEAUX ETUDIANTS CLUB",
    "sh": 101,
@@ -209,6 +234,7 @@
   {
    "j": 5,
    "d": "samedi 17 octobre 2026",
+   "di": "2026-10-17",
    "h": "COGNAC BASKET AVENIR",
    "a": "ENTENTE PESSAC BASKET CLUB",
    "sh": 81,
@@ -217,6 +243,7 @@
   {
    "j": 5,
    "d": "samedi 17 octobre 2026",
+   "di": "2026-10-17",
    "h": "UNION SAINT BRUNO BORDEAUX",
    "a": "AGEN BASKET CLUB",
    "sh": 78,
@@ -225,6 +252,7 @@
   {
    "j": 5,
    "d": "samedi 17 octobre 2026",
+   "di": "2026-10-17",
    "h": "AS TRESSES",
    "a": "IE - CTC AVENIR BASKET D'ALBRET - VAL D'ALBRET BASKET",
    "sh": 78,
@@ -233,6 +261,7 @@
   {
    "j": 5,
    "d": "samedi 17 octobre 2026",
+   "di": "2026-10-17",
    "h": "AYTRE BASKET BALL",
    "a": "LES LILAS SERIGNACAIS",
    "sh": 94,
@@ -241,6 +270,7 @@
   {
    "j": 5,
    "d": "samedi 17 octobre 2026",
+   "di": "2026-10-17",
    "h": "US CHARTRONS BORDEAUX",
    "a": "PAYS MELUSIN BASKET CLUB",
    "sh": 75,
@@ -249,6 +279,7 @@
   {
    "j": 6,
    "d": "samedi 7 novembre 2026",
+   "di": "2026-11-07",
    "h": "BORDEAUX ETUDIANTS CLUB",
    "a": "AS TRESSES",
    "sh": 70,
@@ -257,6 +288,7 @@
   {
    "j": 6,
    "d": "samedi 7 novembre 2026",
+   "di": "2026-11-07",
    "h": "ENTENTE PESSAC BASKET CLUB",
    "a": "CEP POITIERS",
    "sh": 64,
@@ -265,6 +297,7 @@
   {
    "j": 6,
    "d": "samedi 7 novembre 2026",
+   "di": "2026-11-07",
    "h": "AGEN BASKET CLUB",
    "a": "COGNAC BASKET AVENIR",
    "sh": 95,
@@ -273,6 +306,7 @@
   {
    "j": 6,
    "d": "samedi 7 novembre 2026",
+   "di": "2026-11-07",
    "h": "LES LILAS SERIGNACAIS",
    "a": "UNION SAINT BRUNO BORDEAUX",
    "sh": 62,
@@ -281,6 +315,7 @@
   {
    "j": 6,
    "d": "samedi 7 novembre 2026",
+   "di": "2026-11-07",
    "h": "IE - CTC AVENIR BASKET D'ALBRET - VAL D'ALBRET BASKET",
    "a": "US CHARTRONS BORDEAUX",
    "sh": 83,
@@ -289,6 +324,7 @@
   {
    "j": 6,
    "d": "samedi 7 novembre 2026",
+   "di": "2026-11-07",
    "h": "PAYS MELUSIN BASKET CLUB",
    "a": "AYTRE BASKET BALL",
    "sh": 67,
@@ -297,6 +333,7 @@
   {
    "j": 7,
    "d": "samedi 14 novembre 2026",
+   "di": "2026-11-14",
    "h": "PAYS MELUSIN BASKET CLUB",
    "a": "LES LILAS SERIGNACAIS",
    "sh": 58,
@@ -305,6 +342,7 @@
   {
    "j": 7,
    "d": "samedi 14 novembre 2026",
+   "di": "2026-11-14",
    "h": "US CHARTRONS BORDEAUX",
    "a": "AS TRESSES",
    "sh": 73,
@@ -313,6 +351,7 @@
   {
    "j": 7,
    "d": "samedi 14 novembre 2026",
+   "di": "2026-11-14",
    "h": "UNION SAINT BRUNO BORDEAUX",
    "a": "COGNAC BASKET AVENIR",
    "sh": 79,
@@ -321,6 +360,7 @@
   {
    "j": 7,
    "d": "samedi 14 novembre 2026",
+   "di": "2026-11-14",
    "h": "BORDEAUX ETUDIANTS CLUB",
    "a": "ENTENTE PESSAC BASKET CLUB",
    "sh": 71,
@@ -329,6 +369,7 @@
   {
    "j": 7,
    "d": "samedi 14 novembre 2026",
+   "di": "2026-11-14",
    "h": "IE - CTC AVENIR BASKET D'ALBRET - VAL D'ALBRET BASKET",
    "a": "AGEN BASKET CLUB",
    "sh": 72,
@@ -337,6 +378,7 @@
   {
    "j": 7,
    "d": "samedi 14 novembre 2026",
+   "di": "2026-11-14",
    "h": "AYTRE BASKET BALL",
    "a": "CEP POITIERS",
    "sh": 61,
@@ -345,6 +387,7 @@
   {
    "j": 8,
    "d": "samedi 28 novembre 2026",
+   "di": "2026-11-28",
    "h": "CEP POITIERS",
    "a": "UNION SAINT BRUNO BORDEAUX",
    "sh": 87,
@@ -353,6 +396,7 @@
   {
    "j": 8,
    "d": "samedi 28 novembre 2026",
+   "di": "2026-11-28",
    "h": "COGNAC BASKET AVENIR",
    "a": "US CHARTRONS BORDEAUX",
    "sh": 64,
@@ -361,6 +405,7 @@
   {
    "j": 8,
    "d": "samedi 28 novembre 2026",
+   "di": "2026-11-28",
    "h": "IE - CTC AVENIR BASKET D'ALBRET - VAL D'ALBRET BASKET",
    "a": "ENTENTE PESSAC BASKET CLUB",
    "sh": 84,
@@ -369,6 +414,7 @@
   {
    "j": 8,
    "d": "samedi 28 novembre 2026",
+   "di": "2026-11-28",
    "h": "AGEN BASKET CLUB",
    "a": "PAYS MELUSIN BASKET CLUB",
    "sh": 87,
@@ -377,6 +423,7 @@
   {
    "j": 8,
    "d": "samedi 28 novembre 2026",
+   "di": "2026-11-28",
    "h": "LES LILAS SERIGNACAIS",
    "a": "BORDEAUX ETUDIANTS CLUB",
    "sh": 95,
@@ -385,6 +432,7 @@
   {
    "j": 8,
    "d": "samedi 28 novembre 2026",
+   "di": "2026-11-28",
    "h": "AS TRESSES",
    "a": "AYTRE BASKET BALL",
    "sh": 90,
@@ -393,6 +441,7 @@
   {
    "j": 9,
    "d": "samedi 5 décembre 2026",
+   "di": "2026-12-05",
    "h": "BORDEAUX ETUDIANTS CLUB",
    "a": "IE - CTC AVENIR BASKET D'ALBRET - VAL D'ALBRET BASKET",
    "sh": 86,
@@ -401,6 +450,7 @@
   {
    "j": 9,
    "d": "samedi 5 décembre 2026",
+   "di": "2026-12-05",
    "h": "UNION SAINT BRUNO BORDEAUX",
    "a": "AS TRESSES",
    "sh": 76,
@@ -409,6 +459,7 @@
   {
    "j": 9,
    "d": "samedi 5 décembre 2026",
+   "di": "2026-12-05",
    "h": "COGNAC BASKET AVENIR",
    "a": "CEP POITIERS",
    "sh": 68,
@@ -417,6 +468,7 @@
   {
    "j": 9,
    "d": "samedi 5 décembre 2026",
+   "di": "2026-12-05",
    "h": "US CHARTRONS BORDEAUX",
    "a": "AYTRE BASKET BALL",
    "sh": 89,
@@ -425,6 +477,7 @@
   {
    "j": 9,
    "d": "samedi 5 décembre 2026",
+   "di": "2026-12-05",
    "h": "LES LILAS SERIGNACAIS",
    "a": "AGEN BASKET CLUB",
    "sh": 69,
@@ -433,6 +486,7 @@
   {
    "j": 9,
    "d": "samedi 5 décembre 2026",
+   "di": "2026-12-05",
    "h": "PAYS MELUSIN BASKET CLUB",
    "a": "ENTENTE PESSAC BASKET CLUB",
    "sh": 70,
@@ -589,11 +643,11 @@
  ],
  "anomalies": [],
  "coach": {
-  "salt": "UhMYai0LA6h1B6N1ledpsw==",
-  "iv": "BJRH9h5YV4q35MU8",
-  "ct": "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",
+  "salt": "kUD7G3XKfSOyuYQGTCwHmw==",
+  "iv": "1Dj0GcwbAj3+v2+S",
+  "ct": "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",
   "iter": 310000,
-  "j": 9,
-  "at": "2026-12-06T21:23:55.391Z"
+  "at": "2026-12-07T16:49:44.502Z",
+  "j": 9
  }
 }

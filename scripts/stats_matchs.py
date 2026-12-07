@@ -182,9 +182,10 @@ def controle_drive(pub, prive, drive):
             ecarts.append(f"{nom_j} matchs joués : nous {len(lm)}, fichier du coach {r['MJ']}")
         if lm:
             k_n = len(lm)
-            cmp(nom_j, "MIN", arrondi(sum(x["min"] for x in lm) / 60 / k_n), r.get("MIN"), 0.151)
+            # le fichier du coach compte les minutes entières (secondes ignorées) et arrondit à sa façon
+            cmp(nom_j, "MIN", round(sum(x["min"] // 60 for x in lm) / k_n, 2), r.get("MIN"), 0.051)
             for k_d, k in (("PTS", "pts"), ("REB", "reb"), ("PD", "pd"), ("BP", "bp"), ("IN", "in"), ("FP", "fp")):
-                cmp(nom_j, k_d, arrondi(sum(x[k] or 0 for x in lm) / k_n), r.get(k_d), 0.051 + 0.01 * (k_d == "BP"))
+                cmp(nom_j, k_d, round(sum(x[k] or 0 for x in lm) / k_n, 2), r.get(k_d), 0.051 + 0.01 * (k_d == "BP"))
             for k_d, k in (("LFT", "lft"), ("TT", "tt"), ("T2", "t2"), ("T3", "t3")):
                 cmp(nom_j, k_d, sum(x[k] or 0 for x in lm), r.get(k_d), 0)
         detail.extend(ecarts[avant:])

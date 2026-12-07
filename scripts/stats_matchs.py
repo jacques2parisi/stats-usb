@@ -147,10 +147,10 @@ def associer_joueurs(joueurs_bsa, blocs_emarque):
     tri = sorted(joueurs_bsa, key=lambda j: j["num"])
     if len(tri) != len(blocs_emarque):
         return None, f"{len(blocs_emarque)} joueurs sur e-Marque, {len(tri)} sur Basket Stats App"
-    for j, b in zip(tri, blocs_emarque):
-        if len(b["tirs"]) != (j["tr"] or 0):
-            return None, f"n° {j['num']} : {len(b['tirs'])} tirs placés pour {j['tr']} réussis"
-    return {j["num"]: b["tirs"] for j, b in zip(tri, blocs_emarque)}, None
+    # Carte gardée telle qu'e-Marque la donne, même si un panier manque ou est en trop
+    ecarts = [f"n° {j['num']} : {len(b['tirs'])} tirs placés pour {j['tr']} réussis"
+              for j, b in zip(tri, blocs_emarque) if len(b["tirs"]) != (j["tr"] or 0)]
+    return {j["num"]: b["tirs"] for j, b in zip(tri, blocs_emarque)}, ("; ".join(ecarts) or None)
 
 
 def main():
@@ -210,12 +210,11 @@ def main():
         if len(nous["tirs"]) != tr_n or len(eux["tirs"]) != tr_e:
             anomalies[trouve["e"]["slug"]].append(
                 f"J{trouve['m']['j']} : e-Marque place {len(nous['tirs'])}-{len(eux['tirs'])} tirs réussis, "
-                f"Basket Stats App en compte {tr_n}-{tr_e} (positions gardées pour l'équipe seulement)")
-            trouve["tirs"] = {"nous": nous["tirs"], "eux": eux["tirs"], "periodes": nous["periodes"]}
-            continue
+                f"Basket Stats App en compte {tr_n}-{tr_e} (carte gardée telle quelle, stats de Basket Stats App)")
         par_joueur, pb = associer_joueurs(r["joueurs"], nous["joueurs"])
         if pb:
-            anomalies[trouve["e"]["slug"]].append(f"J{trouve['m']['j']} : tirs par joueur non attribués ({pb})")
+            quoi = "carte gardée telle quelle" if par_joueur else "tirs par joueur non attribués"
+            anomalies[trouve["e"]["slug"]].append(f"J{trouve['m']['j']} : {quoi} ({pb})")
         trouve["tirs"] = {"nous": nous["tirs"], "eux": eux["tirs"], "periodes": nous["periodes"],
                           "joueurs": par_joueur or {}}
 

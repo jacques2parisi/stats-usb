@@ -16,7 +16,7 @@ concurrency:
 jobs:
   maj:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     env:
       AVEC_CLAUDE: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN != '' }}
     steps:
@@ -39,11 +39,34 @@ jobs:
           FREE_USER: ${{ secrets.FREE_USER }}
           FREE_PASS: ${{ secrets.FREE_PASS }}
           STATS_EXPEDITEURS: ${{ secrets.STATS_EXPEDITEURS }}
+          COACH_CODE: ${{ secrets.COACH_CODE }}
         run: |
           sudo apt-get update -qq > /dev/null && sudo apt-get install -y -qq poppler-utils > /dev/null
           pip install --quiet pdfplumber
           python scripts/boite_free.py
           python scripts/stats_matchs.py
+          node scripts/cache.mjs
+          python scripts/emarque.py preparer
+
+      - name: Lecture des résumés e-Marque (Claude)
+        if: env.AVEC_CLAUDE == 'true'
+        continue-on-error: true
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          python scripts/emarque.py consignes
+          ls travail/resumes/consigne-*.md > /dev/null 2>&1 || { echo "Aucun résumé à lire."; exit 0; }
+          npm install -g @anthropic-ai/claude-code --silent
+          for f in travail/resumes/consigne-*.md; do
+            for essai in 1 2; do
+              claude -p "$(cat "$f")" --allowedTools "Read,Write" --max-turns 8 > "${f%.md}.log" 2>&1 || true
+              python scripts/emarque.py controler "$f" && break
+            done
+          done
+
+      - name: Stats e-Marque
+        continue-on-error: true
+        run: python scripts/emarque.py assembler
 
       - name: Observations entraîneur (Claude)
         if: env.AVEC_CLAUDE == 'true'
@@ -51,7 +74,7 @@ jobs:
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
         run: |
-          npm install -g @anthropic-ai/claude-code --silent
+          command -v claude > /dev/null || npm install -g @anthropic-ai/claude-code --silent
           for slug in $(python -c "import json;print(' '.join(e['slug'] for e in json.load(open('equipes.json'))))"); do
             [ -f "travail/$slug-contexte.json" ] || continue
             sed "s/SLUG/$slug/g" scripts/consigne-observations.md > "travail/$slug-consigne.md"

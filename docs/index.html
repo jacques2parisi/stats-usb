@@ -4,106 +4,164 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Stats basket · USB</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: feuille de match d'un staff, sèche et précise.
-   IDEA: le tableau d'affichage + la feuille de stats punaisée au vestiaire.
-   PICTURE: barres de différence de points par équipe, l'USB en vert foncé.
-   COLOUR and TYPE: parquet clair, encre noire, vert foncé ; Barlow Condensed + Barlow.
-   LAYOUT: bandeau score, graphique pleine largeur, onglets de tableaux, espace coach verrouillé. */
-:root{color-scheme:light dark;--bg:light-dark(#fbf7f1,#14100d);--ink:light-dark(#17120e,#f3ece4);--mute:light-dark(#6d6158,#a8998c);--line:light-dark(#e6dccf,#2c241e);--card:light-dark(#fff,#1d1712);--ball:light-dark(#1d5236,#5fbf86);--ballsoft:light-dark(#dcefe2,#12301f);--neg:light-dark(#3f3a36,#8c8079)}
+/* Direction : clarté Apple (fonds groupés, cartes, contrôles segmentés), vert USB en accent unique.
+   Mouvement : discret et rapide, seulement là où il explique (ouverture de fiche, tri, barres). */
+:root{color-scheme:light dark;
+  --bg:light-dark(#f5f5f7,#000);--card:light-dark(#fff,#1c1c1e);--card2:light-dark(#fbfbfd,#2c2c2e);
+  --ink:light-dark(#1d1d1f,#f5f5f7);--mute:light-dark(#6e6e73,#98989d);
+  --line:light-dark(rgba(60,60,67,.13),rgba(84,84,88,.55));--fill:light-dark(rgba(118,118,128,.12),rgba(118,118,128,.24));
+  --ball:light-dark(#1d6b40,#4cc982);--ballsoft:light-dark(#e9f4ed,#10291b);--neg:light-dark(#c7c7cc,#48484a);
+  --shadow:0 1px 2px rgba(0,0,0,.04),0 4px 16px rgba(0,0,0,.04);
+  --ease-out:cubic-bezier(.23,1,.32,1);--r:18px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.num{font-family:"Barlow Condensed",Barlow,sans-serif}
-h1{font-size:clamp(34px,6vw,52px);line-height:1.05;margin:0;font-weight:800;text-wrap:balance}
-h2{font-size:28px;line-height:1.1;margin:0 0 14px;font-weight:800}
-.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-.top{background:light-dark(#1d5236,#123824);color:#fff}
-.top .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between}
-.top p{margin:6px 0 0;opacity:.92}
-.btn{font:600 16px Barlow,sans-serif;min-height:44px;padding:10px 18px;border-radius:8px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer}
-.top .btn{background:#fff;color:#14402a;border-color:#fff}
-.btn:disabled{opacity:.6;cursor:default}
-.btn:focus-visible,input:focus-visible,.tab:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.eqs{display:flex;flex-wrap:wrap;gap:8px}.eqs a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.6);border-radius:8px;padding:10px 14px;min-height:44px;font-weight:600}.eqs a[aria-current=page]{background:#fff;color:#14402a}
-.hero{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.47 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable Text","Segoe UI",Inter,Roboto,system-ui,sans-serif;letter-spacing:-.01em;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI Variable Display","Segoe UI",Inter,system-ui,sans-serif;letter-spacing:-.022em;text-wrap:balance}
+h1{font-size:clamp(32px,5.2vw,48px);line-height:1.08;margin:0;font-weight:700}
+h2{font-size:clamp(22px,2.6vw,28px);line-height:1.15;margin:0 0 14px;font-weight:700}
+h3{font-size:17px;line-height:1.3;font-weight:600;margin:0 0 8px}
+a{color:var(--ball)}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(20px,3.5vw,40px) max(4vw,16px)}
+.band+.band{padding-top:0}
+/* Barre du haut translucide */
+.nav{position:sticky;top:0;z-index:10;background:light-dark(rgba(245,245,247,.78),rgba(0,0,0,.72));-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:12px 20px;padding:8px max(4vw,16px);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--ink);text-decoration:none;margin-right:auto;white-space:nowrap}
+.brand i{width:22px;height:22px;border-radius:50%;background:var(--ball);box-shadow:inset 0 0 0 4px light-dark(#fff3,#0003)}
+.sec{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.sec button{font-family:inherit;font-size:15px;font-weight:500;line-height:1;color:var(--mute);background:none;border:0;padding:10px 12px;border-radius:999px;cursor:pointer;white-space:nowrap;min-height:40px;transition:color .15s ease,background-color .15s ease}
+@media(hover:hover) and (pointer:fine){.sec button:hover{color:var(--ink);background:var(--fill)}}
+/* Contrôles segmentés (équipes, général/domicile/extérieur) */
+.eqs,.tabs{display:inline-flex;gap:2px;padding:3px;border-radius:12px;background:var(--fill)}
+.eqs a,.tab{font-family:inherit;font-size:15px;font-weight:600;line-height:1;display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 16px;border:0;border-radius:9px;background:transparent;color:var(--ink);text-decoration:none;cursor:pointer;white-space:nowrap;transition:background-color .2s var(--ease-out),box-shadow .2s var(--ease-out)}
+.eqs a[aria-current=page],.tab[aria-selected=true]{background:light-dark(#fff,#636366);box-shadow:0 1px 3px rgba(0,0,0,.12),0 0 0 .5px rgba(0,0,0,.04)}
+.tabs{margin-bottom:14px}
+/* Titre de page */
+.title{padding-top:clamp(28px,5vw,56px);padding-bottom:8px}
+.title p{margin:8px 0 0;color:var(--mute);font-size:17px}
+/* Cartes */
+.card{background:var(--card);border-radius:var(--r);padding:20px;box-shadow:var(--shadow)}
+.hero{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:20px;align-items:start}
 @media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
-.bars{display:grid;gap:5px}
-.bar{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:15px}
+.hero .card h2{font-size:20px}
+.btn{font-family:inherit;font-size:17px;font-weight:600;line-height:1;min-height:44px;padding:0 20px;border-radius:12px;border:0;background:var(--ball);color:light-dark(#fff,#04210f);cursor:pointer;transition:transform .16s var(--ease-out),opacity .15s ease}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--ball) 55%,transparent);outline-offset:2px;border-radius:8px}
+/* Barres de différence */
+.bars{display:grid;gap:4px}
+.bar{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 3.4em;gap:12px;align-items:center;font-size:15px;min-height:28px}
 .bar .n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bar .tr{position:relative;height:22px}
-.bar .tr::before{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;border-left:1px solid var(--line)}
-.bar i{position:absolute;top:3px;height:16px;background:var(--neg);border-radius:2px}
-.bar.us .n,.bar.us .v{color:var(--ball);font-weight:700}.bar.us i{background:var(--ball)}
-.bar .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
-.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;margin:12px 0 0}
-.kpis b{display:block;font:800 clamp(30px,5vw,40px)/1 "Barlow Condensed",sans-serif;color:var(--ball)}
+.bar .tr{position:relative;height:20px}
+.bar .tr::before{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;border-left:1px solid var(--line)}
+.bar i{position:absolute;top:4px;height:12px;background:var(--neg);border-radius:6px}
+.bar.us .n,.bar.us .v{color:var(--ball);font-weight:600}.bar.us i{background:var(--ball)}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--mute)}
+/* Chiffres clés */
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:14px 0 0}
+.kpis b{display:block;font:700 clamp(30px,4.4vw,40px)/1 -apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",system-ui,sans-serif;letter-spacing:-.03em;color:var(--ball);font-variant-numeric:tabular-nums}
 .kpis span{font-size:14px;color:var(--mute)}
-.next{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:15px}
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
-.tab{font:600 16px Barlow,sans-serif;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
-.tab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.th{all:unset;cursor:pointer;min-height:32px;padding:4px 0;white-space:nowrap}.th:hover{color:var(--ink)}.th:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-th[aria-sort=ascending] .th,th[aria-sort=descending] .th{color:var(--ball);font-weight:700}
+.next{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-size:15px;color:var(--mute)}.next strong{color:var(--ink)}
+/* Tableaux */
+.scroll{overflow-x:auto;background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:4px 8px;-webkit-overflow-scrolling:touch}
 table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
-th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
-th{font-weight:600;color:var(--mute);font-size:13px}
+th,td{padding:11px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+th{font-weight:600;color:var(--mute);font-size:13px;letter-spacing:0}
 th:nth-child(-n+2),td:nth-child(-n+2){text-align:left}
 td:nth-child(2){white-space:normal}
-tr.us td{background:var(--ballsoft);font-weight:700}
-.legend{font-size:14px;color:var(--mute);margin:10px 0 0}
-.tops{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
-.tops ol{margin:8px 0 0;padding-left:1.3em}.tops li{padding:3px 0}.tops li.us{color:var(--ball);font-weight:700}
-.tops h3{margin:0;font-size:20px}
-.coach{background:var(--ink);color:var(--bg)}
-.coach .card{background:transparent;border-color:color-mix(in srgb,var(--bg) 25%,transparent)}
-.lock{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.lock input{font:600 18px Barlow,sans-serif;width:8em;min-height:44px;padding:8px 12px;border-radius:8px;border:1px solid var(--mute);background:var(--bg);color:var(--ink);letter-spacing:.2em}
-.obs{display:grid;gap:14px;margin-top:6px}.obs h3{margin:0 0 4px;font-size:21px;color:var(--ball)}.obs p{margin:0;max-width:70ch}
-details{border-bottom:1px solid var(--line);padding:10px 0}summary{cursor:pointer;font-weight:600;min-height:32px}
-.games{display:grid;gap:4px;margin:8px 0 4px;font-size:15px}
-.g{display:grid;grid-template-columns:minmax(0,1fr) 5.5em minmax(0,1fr);gap:10px}.g span:first-child{text-align:right}.g b{text-align:center;font-variant-numeric:tabular-nums;white-space:nowrap}
-.g.us{color:var(--ball);font-weight:700}
-.ok{color:light-dark(#1f6b3a,#7fd39b)}.warn{color:var(--ball);font-weight:600}
-.muted{color:var(--mute)}a{color:inherit}
-pre,.scroll{overflow-x:auto}
-.court{width:100%;max-width:360px;height:auto;display:block}
-.court .l{fill:none;stroke:var(--line);stroke-width:2}
+tr.us td{background:var(--ballsoft);color:var(--ball);font-weight:600}
+tr.us td:first-child{box-shadow:inset 3px 0 0 var(--ball)}
+@media(hover:hover) and (pointer:fine){tbody tr{transition:background-color .15s ease}tbody tr:hover td{background:var(--fill)}tr.us:hover td{background:var(--ballsoft)}}
+.th{all:unset;cursor:pointer;min-height:32px;padding:4px 0;white-space:nowrap}
+th[aria-sort=ascending] .th,th[aria-sort=descending] .th{color:var(--ball)}
+table.tri th{cursor:pointer;user-select:none}
+table.tri th[aria-sort=descending]::after{content:" ↓"}table.tri th[aria-sort=ascending]::after{content:" ↑"}
+table.tri th[aria-sort=descending],table.tri th[aria-sort=ascending]{color:var(--ball)}
+@media(hover:hover) and (pointer:fine){table.tri th:hover,.th:hover{color:var(--ink)}}
+td.good{color:var(--ball);font-weight:600}
+tr.clk{cursor:pointer}
+.legend{font-size:13px;line-height:1.45;color:var(--mute);margin:10px 4px 0;max-width:90ch}
+/* Tops */
+.tops{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
+.tops ol{margin:6px 0 0;padding:0;list-style:none;counter-reset:t}
+.tops li{counter-increment:t;display:flex;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}.tops li:last-child{border:0}
+.tops li::before{content:counter(t);color:var(--mute);font-variant-numeric:tabular-nums;width:1em}
+.tops li.us{color:var(--ball);font-weight:600}
+/* Observations */
+.obs{display:grid;gap:12px;margin-top:16px}
+.obs>div{background:var(--card2);border-radius:14px;padding:16px 18px}
+.obs h3{margin:0 0 4px;color:var(--ball)}.obs p{margin:0;max-width:70ch;font-size:16px}
+/* Journées */
+#days{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:4px 20px}
+details{border-bottom:1px solid var(--line)}details:last-child{border:0}
+summary{cursor:pointer;font-weight:600;min-height:48px;display:flex;align-items:center;gap:10px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";margin-left:auto;width:8px;height:8px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(-45deg);transition:transform .2s var(--ease-out)}
+details[open] summary::after{transform:rotate(45deg)}
+.games{display:grid;gap:2px;margin:0 0 12px;font-size:15px}
+.g{display:grid;grid-template-columns:minmax(0,1fr) 5.5em minmax(0,1fr);gap:10px;padding:5px 0}.g span:first-child{text-align:right}.g b{text-align:center;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.g.us{color:var(--ball);font-weight:600}
+#check{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:6px 20px}
+#check p{font-size:15px}
+.ok{color:var(--ball)}.warn{color:#c2410c;font-weight:600}
+.muted{color:var(--mute)}
+/* Cartes de tirs */
+.court{width:100%;max-width:360px;height:auto;display:block;margin-top:12px}
+.court .l{fill:none;stroke:light-dark(#d2d2d7,#3a3a3c);stroke-width:2}
 .court .t{stroke:var(--card);stroke-width:1.2}
-.shots{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:24px;align-items:start}
+.shots{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:28px;align-items:start}
 @media(max-width:760px){.shots{grid-template-columns:minmax(0,1fr)}}
-.zl{display:grid;gap:6px;margin:10px 0 0;padding:0;list-style:none;font-size:15px}.zl i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:-1px}
-select{font:600 16px Barlow,sans-serif;min-height:44px;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
-td.good{color:var(--ball);font-weight:700}
-.coach table th{color:inherit;opacity:.7}.coach th,.coach td{border-color:color-mix(in srgb,var(--bg) 20%,transparent)}
-.coach .court .l{stroke:color-mix(in srgb,var(--bg) 35%,transparent)}.coach .court .t{stroke:var(--ink)}
-.coach select{background:var(--ink);color:var(--bg);border-color:color-mix(in srgb,var(--bg) 40%,transparent)}
-.fiche{margin-top:18px}
-tr.clk{cursor:pointer}tr.clk:hover td{text-decoration:underline}
-table.tri th{cursor:pointer;user-select:none}table.tri th:hover{color:var(--ink)}.coach table.tri th:hover{opacity:1}
-table.tri th[aria-sort=descending]::after{content:" ▼"}table.tri th[aria-sort=ascending]::after{content:" ▲"}
-table.tri th[aria-sort=descending],table.tri th[aria-sort=ascending]{color:var(--ball);opacity:1}
-@media(max-width:600px){table{font-size:13px}.bar{grid-template-columns:minmax(0,6.5em) minmax(0,1fr) 2.8em;font-size:13px}}
-@media(prefers-reduced-motion:no-preference){.bar i{transition:width .5s ease,left .5s ease}}
+.zl{display:grid;gap:8px;margin:12px 0 0;padding:0;list-style:none;font-size:15px}.zl i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:1px}
+select{font-family:inherit;font-size:16px;font-weight:500;min-height:40px;padding:0 36px 0 14px;border-radius:10px;border:0;background:var(--fill) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%236e6e73' stroke-width='1.8'/%3E%3C/svg%3E") no-repeat right 14px center;color:var(--ink);appearance:none;cursor:pointer}
+/* Sous-sections */
+.sub{margin:28px 0 10px}
+.grp{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:20px}
+/* Espace entraîneur */
+.coachc{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:clamp(18px,3vw,28px)}
+.lock{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.lock label{color:var(--mute);font-size:15px}
+.lock input{font-family:inherit;font-size:20px;font-weight:600;width:7.5em;min-height:44px;padding:0 14px;border-radius:12px;border:0;background:var(--fill);color:var(--ink);letter-spacing:.3em}
+#lockmsg{font-size:15px;color:var(--mute)}
+#joueurs .scroll,.fiche .scroll{box-shadow:none;background:var(--card2)}
+.fiche td:nth-child(2){white-space:nowrap}
+.fiche{margin-top:20px;padding-top:20px;border-top:1px solid var(--line)}
+.fiche:empty{display:none}
+.fiche>*,#joueurs>*,.obs>*{transition:opacity .25s var(--ease-out),transform .25s var(--ease-out)}
+@starting-style{.fiche>*,#joueurs>*,.obs>*{opacity:0;transform:translateY(6px)}}
+@media(max-width:700px){
+  #tbl td:nth-child(2),table.tri td:nth-child(2){white-space:nowrap}
+  #tbl :is(th,td):nth-child(-n+2),table.tri :is(th,td):nth-child(-n+2),#st-cmp :is(th,td):first-child{position:sticky;z-index:1;background:var(--card)}
+  #tbl :is(th,td):first-child,table.tri :is(th,td):first-child,#st-cmp :is(th,td):first-child{left:0}
+  #tbl :is(th,td):first-child,table.tri :is(th,td):first-child{min-width:2.6em;max-width:2.6em}
+  #tbl :is(th,td):nth-child(2),table.tri :is(th,td):nth-child(2){left:2.6em;box-shadow:6px 0 6px -6px rgba(0,0,0,.18)}
+  #joueurs table.tri :is(th,td):nth-child(-n+2),.fiche table.tri :is(th,td):nth-child(-n+2){background:var(--card2)}
+  tr.us td:nth-child(-n+2){background:var(--ballsoft)!important}
+}
+@media(max-width:600px){body{font-size:16px}table{font-size:14px}th,td{padding:10px 8px}.bar{grid-template-columns:minmax(0,7em) minmax(0,1fr) 3em;font-size:14px}.card,.grp{padding:16px}.nav .brand span{display:none}}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .5s var(--ease-out),left .5s var(--ease-out)}}
+@media(prefers-reduced-motion:reduce){*{transition-duration:0s!important}.fiche>*,#joueurs>*,.obs>*{transform:none}}
 </style>
 </head>
 <body>
-<header class="band top"><div class="wrap">
-  <div><h1 id="titre">Stats basket</h1><p id="sub">Chargement des données…</p></div>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="./"><i aria-hidden="true"></i><span>USB Basket</span></a>
   <nav id="equipes" class="eqs" aria-label="Équipes"></nav>
+  <nav class="sec" aria-label="Sections"><button type="button" data-go="classement">Classement</button><button type="button" data-go="st">Feuilles de stats</button><button type="button" data-go="coach">Entraîneur</button></nav>
 </div></header>
+<div class="band title"><div class="wrap"><h1 id="titre">Stats basket</h1><p id="sub">Chargement des données…</p></div></div>
 
 <main>
-<section class="band"><div class="wrap hero">
-  <div><h2>Différence de points par match</h2><div class="bars" id="bars"><p class="muted">En attente des données…</p></div></div>
+<section class="band" id="classement"><div class="wrap hero">
+  <div class="card"><h2>Différence de points par match</h2><div class="bars" id="bars"><p class="muted">En attente des données…</p></div></div>
   <div class="card" id="usb"></div>
 </div></section>
 
-<section class="band" style="padding-top:0"><div class="wrap">
+<section class="band"><div class="wrap">
+  <h2>Classement</h2>
   <div class="tabs" role="tablist">
     <button class="tab" role="tab" aria-selected="true" data-v="all">Général</button>
     <button class="tab" role="tab" aria-selected="false" data-v="dom">Domicile</button>
@@ -113,27 +171,27 @@ table.tri th[aria-sort=descending],table.tri th[aria-sort=ascending]{color:var(-
   <p class="legend" id="legend"></p>
 </div></section>
 
-<section class="band" style="padding-top:0"><div class="wrap">
+<section class="band"><div class="wrap">
   <h2>Les trois premiers</h2><div class="tops" id="tops"></div>
 </div></section>
 
-<section class="band" id="st" hidden style="padding-top:0"><div class="wrap">
+<section class="band" id="st" hidden><div class="wrap">
   <h2>Feuilles de stats</h2>
-  <p class="muted" id="st-sub"></p>
-  <h3>Ce qui change entre victoires et défaites</h3>
+  <p class="muted" id="st-sub" style="margin-top:-6px"></p>
+  <h3 class="sub">Ce qui change entre victoires et défaites</h3>
   <div class="scroll"><table id="st-cmp"></table></div>
   <p class="legend">Pts/100 poss. : points marqués pour 100 possessions. Adresse effective : un panier à 3 points compte pour 1,5. Rebonds off. pris : part des rebonds offensifs récupérés sur nos tirs ratés. Pourcentages calculés sur l'ensemble des tirs des matchs concernés.</p>
-  <h3 style="margin-top:28px">Match par match</h3>
+  <h3 class="sub">Match par match</h3>
   <div class="scroll"><table id="st-matchs" class="tri"></table></div>
-  <h3 style="margin-top:28px">D'où on marque</h3>
-  <div class="shots"><div><select id="st-sel" aria-label="Match"></select><div id="st-court"></div></div><div id="st-zones"></div></div>
+  <h3 class="sub">D'où on marque</h3>
+  <div class="shots grp"><div><select id="st-sel" aria-label="Match"></select><div id="st-court"></div></div><div id="st-zones"></div></div>
   <p class="legend">Tirs réussis seulement (positions de la feuille e-Marque). Lancers francs non comptés.</p>
   <div id="st-anom"></div>
 </div></section>
 
-<section class="band coach"><div class="wrap">
+<section class="band" id="coach"><div class="wrap">
   <h2>Espace entraîneur</h2>
-  <div class="card">
+  <div class="coachc">
     <form class="lock" id="lockf"><label for="code">Code d'accès</label><input id="code" inputmode="numeric" autocomplete="off" type="password"><button class="btn">Déverrouiller</button><span id="lockmsg"></span></form>
     <div class="obs" id="obs"></div>
     <div id="joueurs"></div>
@@ -142,7 +200,7 @@ table.tri th[aria-sort=descending],table.tri th[aria-sort=ascending]{color:var(-
 
 <section class="band"><div class="wrap">
   <h2>Résultats par journée</h2><div id="days"></div>
-  <h2 style="margin-top:28px">Contrôle des données</h2><div id="check"></div>
+  <h2 style="margin-top:32px">Contrôle des données</h2><div id="check"></div>
   <p class="muted" id="src"></p>
 </div></section>
 </main>
@@ -267,7 +325,7 @@ document.getElementById("lockf").addEventListener("submit",async e=>{
     if(!c){msg.textContent="";return}
     const o=await dechiffrer(c,code);
     const vieux=c.j&&c.j<D.lastPlayed?` (rédigées après la J${esc(c.j)}, pas encore mises à jour)`:"";
-    out.innerHTML=`<p class="muted" style="color:inherit;opacity:.75">Observations après la journée ${esc(c.j||D.lastPlayed)}${vieux}</p>`+(o.items||[]).map(i=>`<div><h3>${esc(i.t)}</h3><p>${esc(i.x)}</p></div>`).join("");
+    out.innerHTML=`<p class="muted">Observations après la journée ${esc(c.j||D.lastPlayed)}${vieux}</p>`+(o.items||[]).map(i=>`<div><h3>${esc(i.t)}</h3><p>${esc(i.x)}</p></div>`).join("");
     msg.textContent="";
   }catch(err){msg.textContent="Code incorrect.";out.innerHTML="";PRIV=null;joueurs()}
 });
@@ -323,7 +381,7 @@ function joueurs(){
   let h=`<h2 style="margin-top:32px">Joueurs</h2>`;
   if(A.equipe&&A.equipe.length)h+=`<div class="obs">${A.equipe.map(i=>`<div><h3>${esc(i.t)}</h3><p>${esc(i.x)}</p></div>`).join("")}</div>`;
   h+=`<div class="scroll" style="margin-top:16px"><table class="tri"><thead><tr><th>N°</th><th>Joueur</th><th>M</th><th>Min</th><th>Pts</th><th>Pts/20 min</th><th>Reb</th><th>Pd</th><th>Pertes</th><th>% tirs</th><th>% 3 pts</th><th>% LF</th><th>+/-</th><th>Éval</th></tr></thead><tbody>`+
-    J.map((j,k)=>{const a=agg(j);return `<tr class="clk" data-k="${k}" tabindex="0"><td>${j.num}</td><td>${esc(j.nom)}${j.poste?` <span style="opacity:.6">· ${j.poste==="Interieur"?"int.":"ext."}</span>`:""}</td><td>${a.n}</td><td>${f1(a.min)}</td><td>${f1(a.pts)}</td><td>${fx(a.p20)}</td><td>${f1(a.reb)}</td><td>${f1(a.pd)}</td><td>${f1(a.bp)}</td><td>${pc(a.pct)}</td><td>${pc(a.p3)}</td><td>${pc(a.plf)}</td><td>${sg1(a.pm)}</td><td>${f1(a.eva)}</td></tr>`}).join("")+`</tbody></table></div><p class="legend" style="color:inherit;opacity:.7">Moyennes par match joué. Clique sur un joueur pour sa fiche.</p><div class="fiche" id="fiche"></div>`;
+    J.map((j,k)=>{const a=agg(j);return `<tr class="clk" data-k="${k}" tabindex="0"><td>${j.num}</td><td>${esc(j.nom)}${j.poste?` <span style="opacity:.6">· ${j.poste==="Interieur"?"int.":"ext."}</span>`:""}</td><td>${a.n}</td><td>${f1(a.min)}</td><td>${f1(a.pts)}</td><td>${fx(a.p20)}</td><td>${f1(a.reb)}</td><td>${f1(a.pd)}</td><td>${f1(a.bp)}</td><td>${pc(a.pct)}</td><td>${pc(a.p3)}</td><td>${pc(a.plf)}</td><td>${sg1(a.pm)}</td><td>${f1(a.eva)}</td></tr>`}).join("")+`</tbody></table></div><p class="legend">Moyennes par match joué. Clique sur un joueur pour sa fiche.</p><div class="fiche" id="fiche"></div>`;
   const CC=PRIV.controle_coach||[];
   if(ST&&ST.controle_coach)h+=`<h3 style="margin-top:24px">Contrôle avec le fichier du coach</h3><p>${esc(ST.controle_coach.texte)}</p>${[...(ST.controle_coach.equipe||[]),...CC].length?`<ul>${[...(ST.controle_coach.equipe||[]),...CC].map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}`;
   out.innerHTML=h;
@@ -372,7 +430,7 @@ function joueursEM(){
   if(A.equipe&&A.equipe.length)h+=`<div class="obs">${A.equipe.map(i=>`<div><h3>${esc(i.t)}</h3><p>${esc(i.x)}</p></div>`).join("")}</div>`;
   h+=`<div class="scroll" style="margin-top:16px"><table class="tri"><thead><tr><th>N°</th><th>Joueur</th><th>M (tit.)</th><th>Min</th><th>Pts</th><th>Pts/20 min</th><th>Paniers</th><th>3 pts</th><th>2 int.</th><th>2 ext.</th><th>LF</th><th>Fautes</th></tr></thead><tbody>`+
     J.map((j,k)=>{const a=agg(j);return `<tr class="clk" data-k="${k}" tabindex="0"><td>${j.num}</td><td>${esc(prenom(j.nom))}</td><td>${a.n} (${a.tit})</td><td>${f1(a.min)}</td><td>${f1(a.pts)}</td><td>${fx(a.p20)}</td><td>${f1(a.tr)}</td><td>${f1(a.r3)}</td><td>${f1(a.r2i)}</td><td>${f1(a.r2e)}</td><td>${f1(a.lf)}</td><td>${f1(a.f)}</td></tr>`}).join("")+
-    `</tbody></table></div><p class="legend" style="color:inherit;opacity:.7">Moyennes par match joué, feuilles officielles e-Marque. Clique sur un joueur pour sa fiche.</p><div class="fiche" id="fiche"></div>`;
+    `</tbody></table></div><p class="legend">Moyennes par match joué, feuilles officielles e-Marque. Clique sur un joueur pour sa fiche.</p><div class="fiche" id="fiche"></div>`;
   const ids=Object.keys(ADV);
   if(ids.length)h+=`<h2 style="margin-top:32px">Joueurs adverses</h2><select id="adv-sel" aria-label="Match">${ids.map(i=>`<option value="${i}">${esc(i)} · ${esc(nm(ADV[i].nom))}</option>`).join("")}</select><div class="scroll" id="adv" style="margin-top:12px"></div>`;
   out.innerHTML=h;
@@ -423,7 +481,7 @@ async function dechiffrer(c,code){
     const ids=eq.map(e=>e.slug);
     const cur=ids.includes(location.hash.slice(1))?location.hash.slice(1):ids[0];
     const nav=document.getElementById("equipes");
-    nav.innerHTML=eq.length>1?eq.map(e=>`<a href="#${esc(e.slug)}"${e.slug===cur?' aria-current="page"':""}>${esc(e.titre)}</a>`).join(""):"";
+    nav.innerHTML=eq.length>1?eq.map(e=>`<a href="#${esc(e.slug)}" title="${esc(e.titre)}"${e.slug===cur?' aria-current="page"':""}>${esc(String(e.titre).split(" · ")[0])}</a>`).join(""):"";
     const r=await fetch(`data/${encodeURIComponent(cur)}.json`,{cache:"no-store"});
     if(!r.ok)throw new Error(r.status);
     D=await r.json();render();
@@ -431,6 +489,7 @@ async function dechiffrer(c,code){
   }catch(e){sub.textContent="Données indisponibles pour le moment. Réessaie plus tard."}
 })();
 addEventListener("hashchange",()=>location.reload());
+for(const b of document.querySelectorAll(".sec button"))b.addEventListener("click",()=>{const t=document.getElementById(b.dataset.go);if(t&&!t.hidden)t.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})});
 }
 </script>
 </body>

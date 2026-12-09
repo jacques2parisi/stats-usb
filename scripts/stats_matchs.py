@@ -210,10 +210,16 @@ def trouver_match(r, equipes, cal):
             x, y = (m["sh"], m["sa"]) if dom else (m["sa"], m["sh"])
             if (x, y) != (nous, eux):
                 continue
-            if dates and m.get("di") and min(jours(d, m["di"]) for d in dates) > FENETRE_JOURS:
-                continue
-            cands.append((e, m, dom))
-    return cands
+            ecart = min(jours(d, m["di"]) for d in dates) if dates and m.get("di") else 0
+            cands.append((e, m, dom, ecart))
+    proches = [c[:3] for c in cands if c[3] <= FENETRE_JOURS]
+    if proches:
+        return proches
+    # date du fichier ou du mail trop éloignée : on accepte un score unique à moins de 15 jours
+    loin = [c[:3] for c in cands if c[3] <= 15]
+    if len(loin) == 1:
+        r["date_douteuse"] = True
+    return loin if len(loin) == 1 else []
 
 
 def associer_joueurs(joueurs_bsa, blocs_emarque):
@@ -253,6 +259,9 @@ def main():
         if cle in par_slug[e["slug"]]:
             continue  # rapport reçu deux fois
         par_slug[e["slug"]][cle] = {"r": r, "m": m, "dom": dom, "e": e}
+        if r.get("date_douteuse"):
+            anomalies[e["slug"]].append(f"J{m['j']} : date du fichier ({r.get('date')}) éloignée du match ({m.get('di')}), "
+                                        "rapproché par le score")
         if r.get("lieu") and r["lieu"] != ("domicile" if dom else "extérieur"):
             anomalies[e["slug"]].append(f"J{m['j']} : le fichier indique {r['lieu']}, le calendrier FFBB dit "
                                         f"{'domicile' if dom else 'extérieur'} (calendrier retenu)")

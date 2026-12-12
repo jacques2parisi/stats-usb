@@ -49,6 +49,11 @@ for (const { slug } of lire('equipes.json')) {
     if (fs.existsSync(anaFile)) {
       try { prive.analyses = lire(anaFile); } catch { console.log(`${slug} : analyses joueurs illisibles, ignorées`); }
     }
+    // Pas de nouvelle analyse : on garde la précédente (déchiffrée par cache.mjs)
+    const ancienFile = `travail/stats-${slug}-ancien.json`;
+    if (!prive.analyses && fs.existsSync(ancienFile)) {
+      try { const a = lire(ancienFile).analyses; if (a) { prive.analyses = a; console.log(`${slug} : analyses joueurs précédentes gardées`); } } catch {}
+    }
     const stats = lire(statsFile);
     stats.prive = await chiffrer(prive);
     fs.writeFileSync(statsFile, JSON.stringify(stats, null, 1));

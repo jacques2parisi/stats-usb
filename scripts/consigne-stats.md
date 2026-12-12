@@ -15,6 +15,11 @@ disponibles : points, paniers réussis (r3 = 3 pts, r2i = 2 pts intérieur, r2e 
 fautes, temps de jeu, points du banc, points par mi-temps. Il n'y a ni tirs tentés, ni rebonds, ni passes, ni pertes :
 ne parle pas de ces chiffres. Le fichier privé contient aussi les joueurs adverses de chaque match (champ "adversaires").
 
+Le fichier privé peut aussi contenir "associations" : pour certains matchs, chaque cinq aligné (noms, +/-, temps en
+secondes) et les passes décisives (passeur → marqueur). Si c'est le cas, cite dans "equipe" les cinq et duos qui
+fonctionnent le mieux et le moins bien (avec le temps joué ensemble : prudence sous 5 minutes), et dans la fiche d'un
+joueur, ses meilleurs partenaires.
+
 Écris le fichier travail/stats-SLUG-analyses.json, au format JSON exact :
 {"equipe": [{"t": "titre court", "x": "texte"}], "joueurs": {"<valeur exacte du champ nom du joueur>": "texte"}}
 

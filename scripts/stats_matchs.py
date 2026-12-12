@@ -423,7 +423,7 @@ def main():
         TRAVAIL.mkdir(exist_ok=True)
         json.dump({"joueurs": sorted(prive.values(), key=lambda f: f["num"]), "controle_coach": controle_prive,
                    "associations": analyses_privees},
-                  open(TRAVAIL / f"stats-{slug}-prive.json", "w", encoding="utf-8"), ensure_ascii=False)
+                  open(TRAVAIL / f"stats-{slug}-prive.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         print(f"{slug} : {len(pub)} match(s), {len(prive)} joueur(s), {len(anomalies[slug])} signalement(s)")
 
 

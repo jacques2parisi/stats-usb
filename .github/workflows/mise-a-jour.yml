@@ -45,8 +45,8 @@ jobs:
           pip install --quiet pdfplumber openpyxl
           python scripts/boite_free.py
           python scripts/drive.py
-          python scripts/stats_matchs.py
           node scripts/cache.mjs
+          python scripts/stats_matchs.py
           python scripts/emarque.py preparer
 
       - name: Lecture des résumés e-Marque (Claude)

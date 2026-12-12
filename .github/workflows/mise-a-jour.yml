@@ -77,11 +77,12 @@ jobs:
         run: |
           command -v claude > /dev/null || npm install -g @anthropic-ai/claude-code --silent
           for slug in $(python -c "import json;print(' '.join(e['slug'] for e in json.load(open('equipes.json'))))"); do
-            [ -f "travail/$slug-contexte.json" ] || continue
-            sed "s/SLUG/$slug/g" scripts/consigne-observations.md > "travail/$slug-consigne.md"
-            claude -p "$(cat travail/$slug-consigne.md)" --allowedTools "Read,Write" --max-turns 8 > "travail/$slug-claude.log" 2>&1 || echo "Claude a échoué pour $slug"
-            tail -n 5 "travail/$slug-claude.log"
-            python -c "import json;d=json.load(open('travail/$slug-obs.json'));print('$slug :',len(d['items']),'observations')" || echo "$slug : pas d'observations valides"
+            if [ -f "travail/$slug-contexte.json" ]; then
+              sed "s/SLUG/$slug/g" scripts/consigne-observations.md > "travail/$slug-consigne.md"
+              claude -p "$(cat travail/$slug-consigne.md)" --allowedTools "Read,Write" --max-turns 8 > "travail/$slug-claude.log" 2>&1 || echo "Claude a échoué pour $slug"
+              tail -n 5 "travail/$slug-claude.log"
+              python -c "import json;d=json.load(open('travail/$slug-obs.json'));print('$slug :',len(d['items']),'observations')" || echo "$slug : pas d'observations valides"
+            fi
             if [ -f "travail/stats-$slug-prive.json" ]; then
               sed "s/SLUG/$slug/g" scripts/consigne-stats.md > "travail/stats-$slug-consigne.md"
               claude -p "$(cat travail/stats-$slug-consigne.md)" --allowedTools "Read,Write" --max-turns 10 > "travail/stats-$slug-claude.log" 2>&1 || echo "Claude (stats) a échoué pour $slug"

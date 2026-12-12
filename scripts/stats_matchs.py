@@ -25,6 +25,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 import feuille_stats  # noqa: E402
 import positions_tirs  # noqa: E402
+import analyse_match  # noqa: E402
 
 TRAVAIL = Path("travail")
 FENETRE_JOURS = 4
@@ -52,7 +53,7 @@ def pieces():
 
 def lire_pieces(liste):
     """Sépare rapports Basket Stats App et zips e-Marque."""
-    rapports, emarque = [], []
+    rapports, emarque, analyses = [], [], []
     for p in liste:
         f = Path(p["fichier"])
         if f.suffix.lower() == ".zip":
@@ -72,7 +73,13 @@ def lire_pieces(liste):
                 emarque.append({**p, "positiontir": str(f), "nom_pt": f.name})
                 continue
             try:
-                if "basketstatsapp" not in feuille_stats.texte_pdf(f).lower():
+                txt = feuille_stats.texte_pdf(f).lower()
+                if "basketballstatsassistant" in txt and "analyse du match" in txt:
+                    a = analyse_match.lire(f)
+                    a["recu"] = p.get("recu")
+                    analyses.append(a)
+                    continue
+                if "basketstatsapp" not in txt:
                     continue
                 r = feuille_stats.lire(f)
                 r["recu"] = p.get("recu")
@@ -80,7 +87,7 @@ def lire_pieces(liste):
                 rapports.append(r)
             except Exception as e:
                 print(f"rapport illisible ({p['nom']}) : {e}")
-    return rapports, emarque
+    return rapports, emarque, analyses
 
 
 def indicateurs(t, poss, adv):
@@ -240,8 +247,18 @@ def main():
         f = Path(f"docs/data/{e['slug']}.json")
         if f.exists():
             cal[e["slug"]] = json.load(open(f, encoding="utf-8"))
-    rapports, emarque = lire_pieces(pieces())
-    print(f"{len(rapports)} rapport(s) Basket Stats App, {len(emarque)} fichier(s) de positions e-Marque")
+    rapports, emarque, analyses = lire_pieces(pieces())
+    # Analyses déjà reçues (gardées chiffrées dans docs/data/analyses.json, déchiffrées par cache.mjs)
+    stock_f = TRAVAIL / "analyses.json"
+    stock = json.load(open(stock_f, encoding="utf-8")) if stock_f.exists() else []
+    uniques = {}
+    for a in analyses + stock:
+        uniques.setdefault((a.get("nous"), a.get("eux"), a.get("date")), a)
+    analyses = list(uniques.values())
+    TRAVAIL.mkdir(exist_ok=True)
+    json.dump(analyses, open(stock_f, "w", encoding="utf-8"), ensure_ascii=False)
+    print(f"{len(rapports)} rapport(s) Basket Stats App, {len(emarque)} fichier(s) de positions e-Marque, "
+          f"{len(analyses)} analyse(s) de match")
 
     par_slug = {e["slug"]: {} for e in equipes}
     anomalies = {e["slug"]: [] for e in equipes}
@@ -265,6 +282,30 @@ def main():
         if r.get("lieu") and r["lieu"] != ("domicile" if dom else "extérieur"):
             anomalies[e["slug"]].append(f"J{m['j']} : le fichier indique {r['lieu']}, le calendrier FFBB dit "
                                         f"{'domicile' if dom else 'extérieur'} (calendrier retenu)")
+
+    # Analyses de match (Basketball Stats Assistant) : même score, date proche
+    for a in analyses:
+        cands = []
+        for slug, matchs in par_slug.items():
+            for x in matchs.values():
+                r = x["r"]
+                if (r["totaux"][r["equipe"]]["pts"], r["totaux"][r["adversaire"]]["pts"]) != (a.get("nous"), a.get("eux")):
+                    continue
+                dates = [d for d in (a.get("date"), a.get("recu")) if d]
+                ecart = min(jours(d, x["m"]["di"]) for d in dates) if dates and x["m"].get("di") else 0
+                cands.append((ecart, slug, x))
+        cands.sort(key=lambda c: c[0])
+        if not cands or cands[0][0] > 15 or (len(cands) > 1 and cands[1][0] <= 15):
+            print(f"{a['source']} : analyse sans match correspondant (score {a.get('nous')}-{a.get('eux')})")
+            continue
+        _, slug, x = cands[0]
+        if x.get("analyse"):
+            continue  # reçue deux fois
+        x["analyse"] = a
+        if not a["controle"]["ok"]:
+            c = a["controle"]
+            anomalies[slug].append(f"J{x['m']['j']} : analyse du match incohérente (+/- des cinq {c['pm_cinqs']} pour un écart "
+                                   f"de {c['ecart']}, {c['temps_cinqs'] // 60} min de cinq relevées)")
 
     # Positions e-Marque : NAQ_PNM_A_75_EQUIPEDOM_EQUIPEEXT
     for p in emarque:
@@ -307,7 +348,7 @@ def main():
         matchs = sorted(par_slug[slug].values(), key=lambda x: x["m"]["j"])
         if not matchs and not Path(f"docs/data/stats-{slug}.json").exists():
             continue
-        pub, prive = [], {}
+        pub, prive, analyses_privees = [], {}, {}
         for x in matchs:
             r, m, dom = x["r"], x["m"], x["dom"]
             tn, te = r["totaux"][r["equipe"]], r["totaux"][r["adversaire"]]
@@ -326,6 +367,17 @@ def main():
                 "tirs": {"nous": tirs.get("nous", []), "eux": tirs.get("eux", [])},
                 "tirs_q": tirs.get("periodes", {}),
             })
+            a = x.get("analyse")
+            if a:
+                pub[-1]["cles"] = a["cles"]
+                pub[-1]["facteurs"] = a["facteurs"]
+                noms = {j["num"]: j["nom"] for j in r["joueurs"]}
+                nom = lambda n, d=None: noms.get(n) or d or f"n° {n}"  # noqa: E731
+                analyses_privees[mid] = {
+                    "j": m["j"], "adversaire": pub[-1]["adversaire"], "res": pub[-1]["res"],
+                    "cinqs": [{"noms": sorted(nom(n) for n in c["nums"]), "pm": c["pm"], "sec": c["sec"]} for c in a["cinqs"]],
+                    "passes": [{"de": nom(p["de"], p["de_nom"]), "a": nom(p["a"], p["a_nom"]), "n": p["n"]} for p in a["passes"]],
+                    "rebond_off": a["rebond_off"]}
             for j in r["joueurs"]:
                 fiche = prive.setdefault(j["nom"], {"nom": j["nom"], "num": j["num"], "matchs": [], "tirs": []})
                 fiche["num"] = j["num"]
@@ -369,7 +421,8 @@ def main():
         Path("docs/data").mkdir(parents=True, exist_ok=True)
         json.dump(res, open(ancien, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         TRAVAIL.mkdir(exist_ok=True)
-        json.dump({"joueurs": sorted(prive.values(), key=lambda f: f["num"]), "controle_coach": controle_prive},
+        json.dump({"joueurs": sorted(prive.values(), key=lambda f: f["num"]), "controle_coach": controle_prive,
+                   "associations": analyses_privees},
                   open(TRAVAIL / f"stats-{slug}-prive.json", "w", encoding="utf-8"), ensure_ascii=False)
         print(f"{slug} : {len(pub)} match(s), {len(prive)} joueur(s), {len(anomalies[slug])} signalement(s)")
 

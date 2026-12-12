@@ -21,6 +21,13 @@ async function chiffrer(obj) {
   return { salt: b64(salt), iv: b64(iv), ct: b64(ct), iter, at: new Date().toISOString() };
 }
 
+// Analyses de match reçues (gardées pour les prochaines mises à jour, jamais en clair)
+if (fs.existsSync('travail/analyses.json')) {
+  const liste = lire('travail/analyses.json');
+  fs.writeFileSync('docs/data/analyses.json', JSON.stringify(await chiffrer(liste)));
+  console.log(`${liste.length} analyse(s) de match gardée(s)`);
+}
+
 for (const { slug } of lire('equipes.json')) {
   // Observations du championnat
   const obsFile = `travail/${slug}-obs.json`, dataFile = `docs/data/${slug}.json`;

@@ -86,7 +86,7 @@ jobs:
             if [ -f "travail/stats-$slug-prive.json" ]; then
               sed "s/SLUG/$slug/g" scripts/consigne-stats.md > "travail/stats-$slug-consigne.md"
               claude -p "$(cat travail/stats-$slug-consigne.md)" --allowedTools "Read,Write" --max-turns 30 > "travail/stats-$slug-claude.log" 2>&1 || { echo "Claude (stats) a échoué pour $slug"; tail -n 5 "travail/stats-$slug-claude.log"; }
-              python -c "import json;d=json.load(open('travail/stats-$slug-analyses.json'));print('$slug : analyses de',len(d['joueurs']),'joueurs')" || echo "$slug : pas d'analyses joueurs valides"
+              python -c "import json;d=json.load(open('travail/stats-$slug-analyses.json'));print('$slug : analyses de',len(d['joueurs']),'joueurs')" || { echo "$slug : pas d'analyses joueurs valides"; tail -n 15 "travail/stats-$slug-claude.log"; }
             fi
           done
 

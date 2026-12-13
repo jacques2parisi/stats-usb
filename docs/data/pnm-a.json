@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-12T18:28:45.705664Z",
- "lastPlayed": 9,
+ "updatedAt": "2026-12-13T09:36:19.894097Z",
+ "lastPlayed": 10,
  "source": "https://competitions.ffbb.com/ligues/naq/competitions/pnm?phase=200000002897158&poule=200000003054328",
  "equipe": "UNION SAINT BRUNO BORDEAUX",
  "titre": "SM1 · Prénationale M · Poule A",
@@ -491,163 +491,217 @@
    "a": "ENTENTE PESSAC BASKET CLUB",
    "sh": 70,
    "sa": 91
+  },
+  {
+   "j": 10,
+   "d": "samedi 12 décembre 2026",
+   "di": "2026-12-12",
+   "h": "AS TRESSES",
+   "a": "COGNAC BASKET AVENIR",
+   "sh": 84,
+   "sa": 64
+  },
+  {
+   "j": 10,
+   "d": "samedi 12 décembre 2026",
+   "di": "2026-12-12",
+   "h": "CEP POITIERS",
+   "a": "US CHARTRONS BORDEAUX",
+   "sh": 61,
+   "sa": 68
+  },
+  {
+   "j": 10,
+   "d": "samedi 12 décembre 2026",
+   "di": "2026-12-12",
+   "h": "AGEN BASKET CLUB",
+   "a": "BORDEAUX ETUDIANTS CLUB",
+   "sh": 95,
+   "sa": 60
+  },
+  {
+   "j": 10,
+   "d": "samedi 12 décembre 2026",
+   "di": "2026-12-12",
+   "h": "IE - CTC AVENIR BASKET D'ALBRET - VAL D'ALBRET BASKET",
+   "a": "PAYS MELUSIN BASKET CLUB",
+   "sh": 74,
+   "sa": 60
+  },
+  {
+   "j": 10,
+   "d": "samedi 12 décembre 2026",
+   "di": "2026-12-12",
+   "h": "AYTRE BASKET BALL",
+   "a": "UNION SAINT BRUNO BORDEAUX",
+   "sh": 69,
+   "sa": 79
+  },
+  {
+   "j": 10,
+   "d": "samedi 12 décembre 2026",
+   "di": "2026-12-12",
+   "h": "ENTENTE PESSAC BASKET CLUB",
+   "a": "LES LILAS SERIGNACAIS",
+   "sh": 84,
+   "sa": 70
   }
  ],
  "standings": [
   {
    "t": "AGEN BASKET CLUB",
-   "pts": 17,
-   "j": 9,
-   "g": 8,
+   "pts": 19,
+   "j": 10,
+   "g": 9,
    "p": 1,
-   "m": 759,
-   "e": 626
+   "m": 854,
+   "e": 686
   },
   {
    "t": "US CHARTRONS BORDEAUX",
-   "pts": 17,
-   "j": 9,
-   "g": 8,
+   "pts": 19,
+   "j": 10,
+   "g": 9,
    "p": 1,
-   "m": 695,
-   "e": 578
+   "m": 763,
+   "e": 639
   },
   {
    "t": "AS TRESSES",
-   "pts": 15,
-   "j": 9,
-   "g": 6,
+   "pts": 17,
+   "j": 10,
+   "g": 7,
    "p": 3,
-   "m": 698,
-   "e": 616
-  },
-  {
-   "t": "CEP POITIERS",
-   "pts": 15,
-   "j": 9,
-   "g": 6,
-   "p": 3,
-   "m": 689,
-   "e": 651
-  },
-  {
-   "t": "COGNAC BASKET AVENIR",
-   "pts": 15,
-   "j": 9,
-   "g": 6,
-   "p": 3,
-   "m": 694,
-   "e": 663
-  },
-  {
-   "t": "UNION SAINT BRUNO BORDEAUX",
-   "pts": 14,
-   "j": 9,
-   "g": 5,
-   "p": 4,
-   "m": 686,
-   "e": 667
+   "m": 782,
+   "e": 680
   },
   {
    "t": "IE - CTC AVENIR BASKET D'ALBRET - VAL D'ALBRET BASKET",
-   "pts": 14,
-   "j": 9,
-   "g": 5,
+   "pts": 16,
+   "j": 10,
+   "g": 6,
    "p": 4,
-   "m": 746,
-   "e": 725
+   "m": 820,
+   "e": 785
   },
   {
-   "t": "BORDEAUX ETUDIANTS CLUB",
-   "pts": 12,
-   "j": 9,
-   "g": 3,
-   "p": 6,
-   "m": 674,
-   "e": 726
+   "t": "COGNAC BASKET AVENIR",
+   "pts": 16,
+   "j": 10,
+   "g": 6,
+   "p": 4,
+   "m": 758,
+   "e": 747
+  },
+  {
+   "t": "CEP POITIERS",
+   "pts": 16,
+   "j": 10,
+   "g": 6,
+   "p": 4,
+   "m": 750,
+   "e": 719
+  },
+  {
+   "t": "UNION SAINT BRUNO BORDEAUX",
+   "pts": 16,
+   "j": 10,
+   "g": 6,
+   "p": 4,
+   "m": 765,
+   "e": 736
   },
   {
    "t": "ENTENTE PESSAC BASKET CLUB",
-   "pts": 12,
-   "j": 9,
-   "g": 3,
+   "pts": 14,
+   "j": 10,
+   "g": 4,
    "p": 6,
-   "m": 639,
-   "e": 675
+   "m": 723,
+   "e": 745
+  },
+  {
+   "t": "BORDEAUX ETUDIANTS CLUB",
+   "pts": 13,
+   "j": 10,
+   "g": 3,
+   "p": 7,
+   "m": 734,
+   "e": 821
   },
   {
    "t": "AYTRE BASKET BALL",
-   "pts": 11,
-   "j": 9,
+   "pts": 12,
+   "j": 10,
    "g": 2,
-   "p": 7,
-   "m": 660,
-   "e": 750
+   "p": 8,
+   "m": 729,
+   "e": 829
   },
   {
    "t": "LES LILAS SERIGNACAIS",
-   "pts": 11,
-   "j": 9,
+   "pts": 12,
+   "j": 10,
    "g": 2,
-   "p": 7,
-   "m": 670,
-   "e": 721
+   "p": 8,
+   "m": 740,
+   "e": 805
   },
   {
    "t": "PAYS MELUSIN BASKET CLUB",
-   "pts": 9,
-   "j": 9,
+   "pts": 10,
+   "j": 10,
    "g": 0,
-   "p": 9,
-   "m": 543,
-   "e": 755
+   "p": 10,
+   "m": 603,
+   "e": 829
   }
  ],
  "next": [
   {
-   "j": 10,
-   "date": "samedi 12 décembre 2026, 20 h",
-   "h": "AS TRESSES",
-   "a": "COGNAC BASKET AVENIR"
+   "j": 11,
+   "date": "samedi 9 janvier 2027, 20 h",
+   "h": "CEP POITIERS",
+   "a": "AS TRESSES"
   },
   {
-   "j": 10,
-   "date": "samedi 12 décembre 2026, 20 h",
-   "h": "CEP POITIERS",
+   "j": 11,
+   "date": "samedi 9 janvier 2027, 20 h",
+   "h": "COGNAC BASKET AVENIR",
+   "a": "AYTRE BASKET BALL"
+  },
+  {
+   "j": 11,
+   "date": "samedi 9 janvier 2027, 20 h",
+   "h": "UNION SAINT BRUNO BORDEAUX",
    "a": "US CHARTRONS BORDEAUX"
   },
   {
-   "j": 10,
-   "date": "samedi 12 décembre 2026, 20 h",
+   "j": 11,
+   "date": "samedi 9 janvier 2027, 20 h",
    "h": "AGEN BASKET CLUB",
+   "a": "ENTENTE PESSAC BASKET CLUB"
+  },
+  {
+   "j": 11,
+   "date": "samedi 9 janvier 2027, 20 h",
+   "h": "LES LILAS SERIGNACAIS",
+   "a": "IE - CTC AVENIR BASKET D'ALBRET - VAL D'ALBRET BASKET"
+  },
+  {
+   "j": 11,
+   "date": "samedi 9 janvier 2027, 20 h",
+   "h": "PAYS MELUSIN BASKET CLUB",
    "a": "BORDEAUX ETUDIANTS CLUB"
-  },
-  {
-   "j": 10,
-   "date": "samedi 12 décembre 2026, 20 h",
-   "h": "IE - CTC AVENIR BASKET D'ALBRET - VAL D'ALBRET BASKET",
-   "a": "PAYS MELUSIN BASKET CLUB"
-  },
-  {
-   "j": 10,
-   "date": "samedi 12 décembre 2026, 20 h 30",
-   "h": "AYTRE BASKET BALL",
-   "a": "UNION SAINT BRUNO BORDEAUX"
-  },
-  {
-   "j": 10,
-   "date": "samedi 12 décembre 2026, 21 h",
-   "h": "ENTENTE PESSAC BASKET CLUB",
-   "a": "LES LILAS SERIGNACAIS"
   }
  ],
  "anomalies": [],
  "coach": {
-  "salt": "BmZ9U73PPoOs/KSv0yNgMg==",
-  "iv": "gvRuwQWeJnuCl9jc",
-  "ct": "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",
+  "salt": "Jf+1lGkCt5udxLUFiJMKFw==",
+  "iv": "xKuApGv0PUfZFgaK",
+  "ct": "OqWsj8yHJsZFF/2VD0nbXaR03nYnLLtbpleD2/+Oifci8a2gti8pX8UER/CCOicbSbpfS27HIfN8hipSPtA64VUEepQR8mhNrRPrkQhPxoOnAyG2wJ6eXG0qs/SouZb9fiPYbWUX85TLVupXrrJK7f5q+v3oG/hZPlezn/oI0ViYEDTRb+hfXuz+/8TecRiqO98RFOjMh7mLS0v0IPDLiwhxsPHkGdMrLtKgPi3DsoYVk5QZbIWfYk322jWcHE840oY7xqVTd9i+ajYFuic0DPk4FQlptuDkbgFrOdBeO8WnC8tPjnWRF1gMF/TEd5YL0Gqy3Unn43rajUPaiSc5H7fXSVJJIcYjCmX6ExRxfvtQRg8q/JYXWY94+DvJz7KfXWrK0nkvzn/wEECnA6hHPdCJH346AG9wFWNJPViTbYGVgzKKlbJD8Gu74KHA5Rl/W4cRHgyvPjTwy6aCtwykwRHP1u8jTyQg4/GMM9ziCEix99jldfAw8FKNZrow8dv3ALT9f1Y5theUtyscDogrSZPktj41HUWn9ZAISZvOKoH1LA+4pb24WptizwI3i0geLszqDDYwg7giXik2LTkczwV08YnrAR9ePdc6Qu6pv7JSX6V0MFLW7xfpfjrtDGUyBn94Jaz5LDkC2lQhcCmTgAgaNJfRenN+JmcS/OGMm8bSs2dNPg09mqCze75P7UhSL1vAaMVqLZiRI+oeAEYRac8uGIeyXEYCve/3wBoFt2eXxEtkCgHustK8tvfB2FIAor5S6bNgziRACqmzjq6DhOHG1dojzKFCg4jgs9YRJA37b0HIkfI1khLdq0umz6y4+2SfquK27RAqqOBYvziCcJMrtzEmnHwj84jT+SoPm/hL2lQVLJQIN3QMIx5quILeLtz26gFL9HinfG/WyD463WHDiKm6DWCoy79RCXUjYMaG89WfibMKWpMSOrO61GRE9ioDsbRIS240r9l47mgr0DmeOMnU7INFxbOmmdB+n1Ff7OU4bfDaWSt0W/XtWCYx4rZSyqmVvAkOcFOWiDq+7eh3m7IUFEorCKidO9Q9dG3B8MS0vesHENyGGWHp9DdFYDXbEyncX4n9txtLFK62wURFI0mlD4DdMzQZy5tzq7/RqFvgjMdb2XFVJIQ38V5oRRihUmZiHlAS3DYWd3KLDUDMF+9Fnn5JFew78enHCcQ801uu+KP98irY+HAd0RvzhNQpokXo85EF09jFV3AHhaI9/7LP5rpQbMhChBlTPdVOh36ADiJf2Jth8vyQoVxwSTaMm9CXd8ApotOswnVO+MOyp1kBncxlOTri98Ox4h0BnprJbhQNCy64ANmsWAuh8mMEnvwE7u/4NADHkmmsCW/Hf3MESVTZirNw2SKfbR3kLFgQH3Qlbp7EgTnzdwcS+4/5lQkzww2ykvKmQlkVOs/XbvTX+1idXr1UHPWY2AHmueYYVGvCf5nAzDBV0czMNxVQ9KIeJPNcG/dcccdPepGmOwXU86qrd733jSUY4B9LZ0klbgUvVoITyMkxP6mNf/4onV0xYZeRioy9hXSeL7/wxUDYl/ZrusbFrgQRpnokqPMPovYV1JyXJssatC8JC/I4esnVjGv5hROOOMeTGNN8LOtNuW5NMkzB/AoYb3rfMAeocAhkGrdZeCgciatST8Hcg4q00ml1UrPr3ELty1AmTxoifU2zLhCeeZ4Ew86OoOKq96EVGynLJhHh7ZRUwof0/JbZ5eJvWdQfru3FPaPONS1D0Q4KCTFlW19246dDkFv9JXgyfXR5qF4iI8Xqr/CDgqxJ+axh+281Fbw5tXH707bKhGCKisJX9wmTs3FDU+GPb7nHWZzW9vEoFEJfTUKZN/KDm8ySo1Op6iSsuLCdDv0Xrh3YovXZlFdnEAkqWNiCm1SCVfsUoZqW2b9DL8mvbOSwW2VbQxI4e2D7b574TYVZDRRl5EmLQCwlxe8wMUoibPMLo7HFvFy3x8RfR7XIJjLD01SEfvTKekDh2/RGwiM7rgdwWmARu0p9+fWbaq0qX+QNKpQdW1CVLvyXTAhAk8MTBADKg8wKyIealZ8NHGf8PSyMvjzwxGNQKX5isiFc6+4GoyXfAHZrxcOss/xSBmhWcGpRv4I3D+13kzwO6ioBxl8Mi/7upXhH9a6kw1xAG9ww7BrCrZpRV2OqRf4FDB8zxzExbiroPffUPxRGXV310mKU2sT4tWJ40+VOD6Xcs3MX06VqutNZQHolyGt0NK1+u255N80bMrXeyPbGFHZhglyt6katPdI+L0iV5dqG19JfLw+aiU3eANj5rnSk8VNnt6XODIVObR8h3/2VWqVCxUUMpwZqVkjl8GTzAq7wI25KncJZgtVpApcUUF+jXh2ruIiFlxtjWneJmWUmmbaVCxXWb4qslHfLWzAqYt4/CDl5YunoSA5qJICrhb7ROE+3/j69nvpftHHjtKoESbqjoRg+6LG3MpKXXk/LWcEvv73cJ7dDRtQf/s/KS5/DE9+L8QfwWM3ktaxjoXUcd0O2Nai/InuOF6GNhU1+hGqUZ9z5bPyE9IdWGVMxwostII53TqG8rvcOps+IhVqDA6geI017JhOAmg6YOrQGDnm+BAB2KN12c2wWHy6jj867I5kon7AuqBoh1vTu5Y37oZF23yVxBs7Wg+BLRFD0qi5+BPbTwgozA4zIiCHoAS7AfxoeShxq0+Hi/pwX3gUczuPKRHk+Z/T4BM1QumUlNJ2iDPYG5zJjWI7NR7Q2AFfkXc1k",
   "iter": 310000,
-  "at": "2026-12-12T18:35:47.598Z",
-  "j": 9
+  "at": "2026-12-13T09:42:21.625Z",
+  "j": 10
  }
 }
